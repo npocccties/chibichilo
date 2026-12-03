@@ -71,7 +71,7 @@
     "strip-markdown": "^6.0.0",
     "swr": "^2.4.1",
     "typescript": "^5.9.3",
-    "vite": "^6.4.1",
+    "vite": "^6.4.5",
     "vite-plugin-node-polyfills": "^0.24.0",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.2.4",
