@@ -122,13 +122,10 @@ export class ImportResource {
   file = "";
 
   @ValidateIf((o) => !o.file)
-  @Matches(
-    new RegExp(importResourceUrlPattern),
-    {
-      message:
-        "動画ページのURLを設定してください。対応動画サイトは YouTube, Vimeo です。",
-    }
-  )
+  @Matches(new RegExp(importResourceUrlPattern), {
+    message:
+      "動画ページのURLを設定してください。対応動画サイトは YouTube, Vimeo です。",
+  })
   url = "";
 
   providerUrl?: string;
