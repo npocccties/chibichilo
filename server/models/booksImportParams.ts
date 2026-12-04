@@ -25,6 +25,7 @@ import type { Mutable } from "$server/types/mutable";
 import type { BookSchema } from "$server/models/book";
 import { bookSchema } from "$server/models/book";
 import { AuthorsProps } from "$server/models/authorsProps";
+import { importResourceUrlPattern } from "$server/validators/importResourceUrl";
 
 /** ブックのインポートのためのリクエストパラメーター */
 export const BooksImportParams = {
@@ -123,9 +124,7 @@ export class ImportResource {
 
   @ValidateIf((o) => !o.file)
   @Matches(
-    new RegExp(
-      "^https://(.+\\.)?youtube\\.com/watch\\?v=.+|^https://youtu\\.be/.+|^https://vimeo\\.com/.+"
-    ),
+    new RegExp(importResourceUrlPattern),
     {
       message:
         "動画ページのURLを設定してください。対応動画サイトは YouTube, Vimeo です。",
