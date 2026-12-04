@@ -15,6 +15,8 @@ describe("importResourceUrlPattern", () => {
 
   test.each([
     "https://evil.example.org/x.youtube.com/watch?v=abc",
+    "https://evil.example.org/youtube.com/watch?v=abc",
+    "https://youtube.com/watch?v=",
     "https://evil.example.org/?q=a.youtube.com/watch?v=abc",
     "https://evil.example.org#.youtube.com/watch?v=abc",
     "https://user@evil.example.org/.youtube.com/watch?v=abc",

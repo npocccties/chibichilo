@@ -41,7 +41,9 @@ NOTE comment
     expect(cues[0]?.text).toBe("Hello");
   });
 
-  it("does not leave tag openers in nested markup", () => {
+  // NOTE: 現在の正規表現では 1 回の置換でも同じ結果になる。stripCueTags の繰り返しが
+  // 将来の正規表現の変更で崩れたときに気付くための、出力の性質の確認。
+  it("never leaves a tag opener in the output for nested markup", () => {
     const cues = parseWebVtt(`WEBVTT
 
 00:00.000 --> 00:01.000
