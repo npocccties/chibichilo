@@ -30,7 +30,7 @@ type Props = {
   topicStopTime: number | null;
 };
 
-const PlotSchema = {
+export const PlotSchema = {
   type: "object",
   required: ["startMs", "count"],
   properties: {
