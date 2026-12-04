@@ -1,5 +1,10 @@
 name: build
 on: pull_request
+permissions:
+  # lint:fix / format の結果を PR ブランチへ push するため
+  contents: write
+  # eslint-annotate-action が Check Run を作成するため
+  checks: write
 jobs:
   main:
     runs-on: ubuntu-latest

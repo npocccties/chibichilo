@@ -22,6 +22,7 @@ import {
 import parse from "spdx-expression-parse";
 import type { BookSchema } from "$server/models/book";
 import { bookSchema } from "$server/models/book";
+import { importResourceUrlPattern } from "$server/validators/importResourceUrl";
 
 export class BooksImportParams {
   @IsOptional()
@@ -121,15 +122,10 @@ export class ImportResource {
   file = "";
 
   @ValidateIf((o) => !o.file)
-  @Matches(
-    new RegExp(
-      "^https://(.+\\.)?youtube\\.com/watch\\?v=.+|^https://youtu\\.be/.+|^https://vimeo\\.com/.+"
-    ),
-    {
-      message:
-        "動画ページのURLを設定してください。対応動画サイトは YouTube, Vimeo です。",
-    }
-  )
+  @Matches(new RegExp(importResourceUrlPattern), {
+    message:
+      "動画ページのURLを設定してください。対応動画サイトは YouTube, Vimeo です。",
+  })
   url = "";
 
   providerUrl?: string;

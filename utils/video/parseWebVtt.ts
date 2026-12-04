@@ -17,6 +17,22 @@ export function parseVttTimestamp(value: string): number {
 }
 
 /**
+ * キュー文字列からタグ（<c>, <b>, <v Speaker> など）を取り除く。
+ * 除去後に新たなタグが現れないよう、変化がなくなるまで繰り返す。
+ * NOTE: 今の正規表現は最初の `<` から次の `>` までをまとめて消すので、実際には 1 回で済む。
+ * 繰り返しは、正規表現を変えたときの安全策（CodeQL js/incomplete-multi-character-sanitization への対応）。
+ */
+function stripCueTags(text: string): string {
+  let previous: string;
+  let current = text;
+  do {
+    previous = current;
+    current = current.replace(/<\/?[^>]+>/g, "");
+  } while (current !== previous);
+  return current;
+}
+
+/**
  * 簡易 WebVTT パーサ（字幕表示用）。
  * STYLE / REGION / NOTE ブロックはスキップする。
  */
@@ -58,7 +74,7 @@ export function parseWebVtt(source: string): ParsedVttCue[] {
     cues.push({
       startTime: parseVttTimestamp(match[1]),
       endTime: parseVttTimestamp(match[2]),
-      text: textLines.join("\n").replace(/<\/?[^>]+>/g, ""),
+      text: stripCueTags(textLines.join("\n")),
     });
   }
 
