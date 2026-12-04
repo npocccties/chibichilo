@@ -40,6 +40,16 @@ NOTE comment
 `);
     expect(cues[0]?.text).toBe("Hello");
   });
+
+  it("does not leave tag openers in nested markup", () => {
+    const cues = parseWebVtt(`WEBVTT
+
+00:00.000 --> 00:01.000
+<<b>script>alert(1)<</b>/script>
+`);
+    expect(cues[0]?.text).toBe("script>alert(1)/script>");
+    expect(cues[0]?.text).not.toContain("<");
+  });
 });
 
 describe("getActiveCueText", () => {
