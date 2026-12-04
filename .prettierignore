@@ -9,3 +9,4 @@ node_modules/
 /server/dist/
 /server/prisma/migrations/
 .env*
+pnpm-lock.yaml
