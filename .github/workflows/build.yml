@@ -32,7 +32,7 @@ jobs:
           fi
       - uses: ataylorme/eslint-annotate-action@5a8d8ab89a57679e90c32750e0f382e9d8570750 # v4.0.0
         with:
-          repo-token: "${{ github.token }}"
+          github-token: "${{ github.token }}"
           only-pr-files: false
       - name: format
         run: pnpm run format
