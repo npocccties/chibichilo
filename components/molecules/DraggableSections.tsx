@@ -61,10 +61,7 @@ type SectionTopDragData = {
 };
 
 type DragData =
-  | SectionDragData
-  | TopicDragData
-  | SectionTopicsDragData
-  | SectionTopDragData;
+  SectionDragData | TopicDragData | SectionTopicsDragData | SectionTopDragData;
 
 function sectionSortableId(sectionId: number) {
   return `section-${sectionId}`;

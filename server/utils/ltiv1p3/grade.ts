@@ -10,17 +10,9 @@ type Score = {
   comment?: string;
   timestamp: string;
   activityProgress:
-    | "Initialized"
-    | "Started"
-    | "InProgress"
-    | "Submitted"
-    | "Completed";
+    "Initialized" | "Started" | "InProgress" | "Submitted" | "Completed";
   gradingProgress:
-    | "NotReady"
-    | "Failed"
-    | "Pending"
-    | "PendingManual"
-    | "FullyGraded";
+    "NotReady" | "Failed" | "Pending" | "PendingManual" | "FullyGraded";
 };
 
 const successCode = [200, 201, 202, 204];
