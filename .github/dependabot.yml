@@ -6,10 +6,12 @@ updates:
       - "/server"
     schedule:
       interval: weekly
-    # pnpm-workspace.yaml の minimumReleaseAge（7 日）と揃える
+    # pnpm-workspace.yaml の minimumReleaseAge（7 日）と揃える。
+    # cooldown は版の更新だけに効き、セキュリティ更新には効かない
     cooldown:
       default-days: 7
-    # メジャーの更新は、計画的な更新でまとめて行う
+    # メジャーの更新は、計画的な更新でまとめて行う。
+    # update-types の除外は版の更新だけに効くので、メジャーでしか直らない脆弱性のセキュリティ更新は来る
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -24,6 +26,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
 
+  # Actions はメジャーの更新も含める（変更が小さく、CI で確かめやすいため）
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
