@@ -15,7 +15,17 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # 11.1.6 以降はセッションの保存先に compareAndSet が必須で、
+      # @quixo3/prisma-session-store が対応していないため起動しない（#1160）。
+      # 保存先に compareAndSet を足したら、この設定を外す
+      - dependency-name: "@fastify/session"
+        versions: [">= 11.1.6"]
     groups:
+      # prisma（CLI、devDependencies）と @prisma/*（本番の依存）は版を揃える必要があるため、
+      # 開発用・本番用に分かれないよう先にまとめる（最初に当てはまるグループに入る）
+      prisma:
+        patterns: ["prisma", "@prisma/*"]
+        update-types: [minor, patch]
       dev:
         dependency-type: development
         update-types: [minor, patch]
