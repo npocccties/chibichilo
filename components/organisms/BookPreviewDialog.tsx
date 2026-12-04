@@ -1,4 +1,5 @@
-import React, { useCallback, forwardRef, useEffect } from "react";
+import type React from "react";
+import { useCallback, forwardRef, useEffect } from "react";
 import type { ComponentProps } from "react";
 import Dialog from "@mui/material/Dialog";
 import CloseIcon from "@mui/icons-material/Close";
