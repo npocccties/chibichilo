@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter } from "react-router";
 import App from "./App";
 import { paths } from "$utils/routes";
 import { NEXT_PUBLIC_BASE_PATH } from "$utils/env";
