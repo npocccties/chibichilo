@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import VideoEditor from "./VideoEditor";
 
 export default {
@@ -7,7 +7,7 @@ export default {
   component: VideoEditor,
 };
 
-export const Default: Story<ComponentProps<typeof VideoEditor>> =
+export const Default: StoryFn<ComponentProps<typeof VideoEditor>> =
   VideoEditor.bind({});
 Default.args = {
   startTimeInputProps: {},

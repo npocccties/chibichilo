@@ -1,10 +1,10 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 
 import DescriptionList from "./DescriptionList";
 
 export default { title: "atoms/DescriptionList", component: DescriptionList };
 
-const Template: Story<Parameters<typeof DescriptionList>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof DescriptionList>[0]> = (args) => (
   <DescriptionList {...args} />
 );
 

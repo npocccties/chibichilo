@@ -1,9 +1,9 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import License from "./License";
 
 export default { title: "atoms/License", component: License };
 
-const Template: Story<Parameters<typeof License>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof License>[0]> = (args) => (
   <License {...args} />
 );
 

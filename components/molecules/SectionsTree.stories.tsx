@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import SectionsTree from "./SectionsTree";
 import { SimpleTreeView } from "@mui/x-tree-view/SimpleTreeView";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -15,7 +15,7 @@ type ArgTypes = {
   selectable: boolean;
 };
 
-const Template: Story<Parameters<typeof SectionsTree>[0] & ArgTypes> = ({
+const Template: StoryFn<Parameters<typeof SectionsTree>[0] & ArgTypes> = ({
   selectable,
   onTreeChange,
   ...args

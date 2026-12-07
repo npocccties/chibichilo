@@ -1,6 +1,6 @@
 import Video from "./Video";
 import VideoPlayerView from "./Video/Video";
-import type { StoryFn } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import { topic, resource } from "../../samples";
 import buildTracks from "../../utils/buildTracks";
 

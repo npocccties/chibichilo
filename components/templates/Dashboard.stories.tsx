@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import type { ActivityScope } from "$types/activityScope";
 import { session, bookActivity, book } from "$samples";
 import Dashboard from "./Dashboard";
@@ -17,7 +17,7 @@ const learner = (id: number) => ({
   email: `yamada${id}@example.com`,
 });
 
-const Template: Story<Parameters<typeof Dashboard>[0]> = Dashboard;
+const Template: StoryFn<Parameters<typeof Dashboard>[0]> = Dashboard;
 
 export const Default = Template.bind({});
 Default.args = {

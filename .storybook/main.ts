@@ -37,7 +37,7 @@ const config: StorybookConfig = {
   stories: ["../components/**/*.stories.tsx"],
   addons: [
     getAbsolutePath("@storybook/addon-a11y"),
-    getAbsolutePath("@storybook/addon-essentials"),
+    getAbsolutePath("@storybook/addon-docs"),
   ],
   staticDirs: [
     { from: "../public/favicon.ico", to: "/favicon.ico" },

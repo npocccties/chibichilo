@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import BookTree from "./BookTree";
 import { SimpleTreeView } from "@mui/x-tree-view/SimpleTreeView";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -10,7 +10,7 @@ export default {
   component: BookTree,
 };
 
-const Template: Story<Parameters<typeof BookTree>[0]> = (args) => {
+const Template: StoryFn<Parameters<typeof BookTree>[0]> = (args) => {
   return (
     <SimpleTreeView
       slots={{ collapseIcon: ExpandMoreIcon, expandIcon: ChevronRightIcon }}

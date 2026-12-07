@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import Problem from "./Problem";
 import Link from "@mui/material/Link";
 
@@ -7,7 +7,7 @@ export default {
   component: Problem,
 };
 
-const Template: Story<Parameters<typeof Problem>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof Problem>[0]> = (args) => (
   <Problem {...args} />
 );
 

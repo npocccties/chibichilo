@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import SearchPagination from "./SearchPagination";
 
 export default {
@@ -6,7 +6,7 @@ export default {
   component: SearchPagination,
 };
 
-const Template: Story<Parameters<typeof SearchPagination>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof SearchPagination>[0]> = (args) => (
   <SearchPagination {...args} />
 );
 

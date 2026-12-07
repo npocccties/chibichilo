@@ -1,4 +1,4 @@
-import type { StoryObj } from "@storybook/react";
+import type { StoryObj } from "@storybook/react-vite";
 import ReleaseEdit from "./ReleaseEdit";
 import { book } from "$samples";
 
