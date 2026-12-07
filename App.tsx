@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 import { Helmet } from "react-helmet-async";
 import { Provider } from "jotai";
 import {
