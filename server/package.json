@@ -30,7 +30,7 @@
     "@fastify/formbody": "^8.0.2",
     "@fastify/helmet": "^13.2.0",
     "@fastify/multipart": "^10.1.9",
-    "@fastify/session": "^11.1.5",
+    "@fastify/session": "^11.2.1",
     "@fastify/swagger": "^9.9.5",
     "@fastify/swagger-ui": "^5.2.6",
     "@paralleldrive/cuid2": "^2.2.2",
