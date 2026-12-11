@@ -43,10 +43,17 @@ function getExpiration(session: { cookie?: { maxAge?: unknown } }): Date {
   return new Date(Date.now() + ttl);
 }
 
+/** 読み直してやり直す回数の上限 */
+const MAX_ATTEMPTS = 3;
+
 /**
  * 保存されたセッションの世代が expectedGeneration と一致するときだけ、セッションを置き換える。
- * 読んだときの data のままの行だけを更新するので、その間にほかのリクエストが書き換えたり
- * 破棄したりしていれば更新されず、code が ENOENT のエラーを投げる。
+ * セッションがない・有効期限が切れている・世代が違う（破棄や作り直しのあと）ときは、
+ * code が ENOENT のエラーを投げる（@fastify/session はクッキーを消す）。
+ *
+ * 書き込みは、読んだときの data のままの行だけを更新する。読んでから書くまでの間に
+ * ほかのリクエストが書き換えていたら、読み直して世代を確かめ、同じ世代ならやり直す
+ * （同じ世代の同時の書き込みは後の書き込みが勝つ。@fastify/session の見本の保存先と同じ）。
  */
 export async function compareAndSetSession(
   model: SessionModel,
@@ -54,36 +61,48 @@ export async function compareAndSetSession(
   expectedGeneration: string,
   session: object
 ): Promise<void> {
-  const stored = await model.findUnique({ where: { sid } });
-  if (!stored || stored.expiresAt.valueOf() <= Date.now()) {
-    throw sessionNotFound();
-  }
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const stored = await model.findUnique({ where: { sid } });
+    if (!stored || stored.expiresAt.valueOf() <= Date.now()) {
+      throw sessionNotFound();
+    }
 
-  let storedSession: unknown;
-  try {
-    storedSession = JSON.parse(stored.data);
-  } catch {
-    throw sessionNotFound();
-  }
-  if (getGeneration(storedSession, sid) !== expectedGeneration) {
-    throw sessionNotFound();
-  }
+    let storedSession: unknown;
+    try {
+      storedSession = JSON.parse(stored.data);
+    } catch {
+      throw sessionNotFound();
+    }
+    if (getGeneration(storedSession, sid) !== expectedGeneration) {
+      throw sessionNotFound();
+    }
 
-  const { count } = await model.updateMany({
-    where: { sid, data: stored.data },
-    data: { data: JSON.stringify(session), expiresAt: getExpiration(session) },
-  });
-  if (count !== 1) throw sessionNotFound();
+    const { count } = await model.updateMany({
+      where: { sid, data: stored.data },
+      data: {
+        data: JSON.stringify(session),
+        expiresAt: getExpiration(session),
+      },
+    });
+    if (count === 1) return;
+  }
+  // ENOENT にすると利用者がログアウトするので、このリクエストだけ失敗させる
+  throw new Error("The session was updated concurrently too many times");
 }
 
 /**
  * @quixo3/prisma-session-store を、@fastify/session の保存先の形に合わせたもの。
  * @fastify/session 11.1.6 以降が必須とする compareAndSet を足している。
- * データの直列化は、PrismaSessionStore の既定と同じ JSON を使う（serializer を渡さないこと）
+ * compareAndSet は、PrismaSessionStore の既定（JSON の直列化、session のモデル、cookie.maxAge
+ * による有効期限）を前提にしているので、それを変える設定は受け付けない。
+ * DB のエラーは、ENOENT にせずそのまま @fastify/session に渡す（そのリクエストが 500 になる）
  */
 export function createSessionStore(
   prisma: PrismaWithSession,
-  options: Omit<SessionStoreOptions, "serializer">
+  options: Omit<
+    SessionStoreOptions,
+    "serializer" | "ttl" | "roundTTL" | "sessionModelName"
+  >
 ): SessionStore {
   const store = new PrismaSessionStore(prisma, options);
   return {

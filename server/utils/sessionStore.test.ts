@@ -87,6 +87,16 @@ function putRow(
   model.rows.set(sid, { id: sid, sid, data: JSON.stringify(data), expiresAt });
 }
 
+/** 1 回目だけ fn を呼ぶ */
+function once(fn: () => void): () => void {
+  let called = false;
+  return () => {
+    if (called) return;
+    called = true;
+    fn();
+  };
+}
+
 async function expectNotFound(promise: Promise<void>) {
   await expect(promise).rejects.toMatchObject({ code: "ENOENT" });
 }
@@ -155,15 +165,35 @@ describe("compareAndSetSession", () => {
     );
   });
 
-  test("読んだあとにほかのリクエストが書き換えていれば ENOENT にし、上書きしない", async () => {
+  test("読んだあとに同じ世代のほかのリクエストが書き換えていても、読み直して保存する（後の書き込みが勝つ）", async () => {
     const model = createFakeSessionModel();
     putRow(model, "s1", { value: "old" });
-    model.setBeforeUpdate(() => putRow(model, "s1", { value: "other" }));
+    model.setBeforeUpdate(once(() => putRow(model, "s1", { value: "other" })));
+
+    await compareAndSetSession(model as SessionModel, "s1", "s1", {
+      value: "new",
+    });
+    expect(JSON.parse(model.rows.get("s1")?.data ?? "{}").value).toBe("new");
+  });
+
+  test("読んだあとに世代が変わっていれば（作り直しのあと）ENOENT にし、上書きしない", async () => {
+    const model = createFakeSessionModel();
+    putRow(model, "s1", { value: "old" });
+    model.setBeforeUpdate(
+      once(() =>
+        putRow(model, "s1", {
+          value: "regenerated",
+          __fastifySessionMetadata: { generation: "g2" },
+        })
+      )
+    );
 
     await expectNotFound(
       compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
     );
-    expect(JSON.parse(model.rows.get("s1")?.data ?? "{}").value).toBe("other");
+    expect(JSON.parse(model.rows.get("s1")?.data ?? "{}").value).toBe(
+      "regenerated"
+    );
   });
 
   test("読んだあとにほかのリクエストが破棄していれば ENOENT にし、作り直さない", async () => {
@@ -175,6 +205,48 @@ describe("compareAndSetSession", () => {
       compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
     );
     expect(model.rows.has("s1")).toBe(false);
+  });
+
+  test("同じ世代の書き換えが続いてやり直しきれないときは、ENOENT ではないエラーにする（ログアウトさせない）", async () => {
+    const model = createFakeSessionModel();
+    putRow(model, "s1", { value: "old" });
+    let n = 0;
+    model.setBeforeUpdate(() => putRow(model, "s1", { value: `other${n++}` }));
+
+    const error = await compareAndSetSession(
+      model as SessionModel,
+      "s1",
+      "s1",
+      { value: "new" }
+    ).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(Error);
+    expect((error as { code?: unknown }).code).not.toBe("ENOENT");
+  });
+
+  test("保存されたデータが JSON として読めないときは ENOENT にする", async () => {
+    const model = createFakeSessionModel();
+    model.rows.set("s1", {
+      id: "s1",
+      sid: "s1",
+      data: "{broken",
+      expiresAt: new Date(Date.now() + 60_000),
+    });
+
+    await expectNotFound(
+      compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
+    );
+  });
+
+  test("DB のエラーは ENOENT にせず、そのまま伝える", async () => {
+    const model = createFakeSessionModel();
+    const dbError = new Error("database is unavailable");
+    model.findUnique = async () => {
+      throw dbError;
+    };
+
+    await expect(
+      compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
+    ).rejects.toBe(dbError);
   });
 });
 
