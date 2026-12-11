@@ -59,13 +59,13 @@ importers:
         version: 2.4.2
       '@storybook/addon-a11y':
         specifier: ~11.0.2
-        version: 11.0.2(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))
+        version: 11.0.2(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))
       '@storybook/addon-docs':
         specifier: ~11.0.2
-        version: 11.0.2(@types/react@18.2.21)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))
+        version: 11.0.2(@types/react@18.2.21)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))
       '@storybook/react-vite':
         specifier: ~11.0.2
-        version: 11.0.2(@types/react-dom@18.3.7(@types/react@18.2.21))(@types/react@18.2.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))(typescript@5.9.3)(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 11.0.2(@types/react-dom@18.3.7(@types/react@18.2.21))(@types/react@18.2.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))(typescript@5.9.3)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@twemoji/api':
         specifier: ^17.0.3
         version: 17.0.3
@@ -88,20 +88,20 @@ importers:
         specifier: ~8.74.0
         version: 8.74.0(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3)
       '@videojs/hlsjs-video':
-        specifier: 10.7.0
-        version: 10.7.0
+        specifier: 10.7.1
+        version: 10.7.1
       '@videojs/react':
-        specifier: 10.7.0
-        version: 10.7.0(@videojs/hlsjs-video@10.7.0)(@videojs/vimeo-video@10.7.0)(@videojs/youtube-video@10.7.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 10.7.1
+        version: 10.7.1(@videojs/hlsjs-video@10.7.1)(@videojs/vimeo-video@10.7.1)(@videojs/youtube-video@10.7.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@videojs/vimeo-video':
-        specifier: 10.7.0
-        version: 10.7.0
+        specifier: 10.7.1
+        version: 10.7.1
       '@videojs/youtube-video':
-        specifier: 10.7.0
-        version: 10.7.0
+        specifier: 10.7.1
+        version: 10.7.1
       '@vitejs/plugin-react':
-        specifier: ^6.3.0
-        version: 6.3.0(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -145,8 +145,8 @@ importers:
         specifier: ^9.1.0
         version: 9.1.0
       prettier:
-        specifier: ~3.10.1
-        version: 3.10.1
+        specifier: ~3.10.2
+        version: 3.10.2
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -179,7 +179,7 @@ importers:
         version: 1.6.0
       storybook:
         specifier: ~11.0.2
-        version: 11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1)
+        version: 11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1)
       strict-event-emitter-types:
         specifier: ^2.0.0
         version: 2.0.0
@@ -193,14 +193,14 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
       vite:
-        specifier: ^8.4.0
-        version: 8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+        specifier: ^8.4.1
+        version: 8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       vite-plugin-node-polyfills:
         specifier: ^0.28.0
-        version: 0.28.0(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 0.28.0(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@25.9.12)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 4.1.12(@types/node@25.9.12)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       yn:
         specifier: ^5.1.0
         version: 5.1.0
@@ -2120,41 +2120,41 @@ packages:
   '@ungap/structured-clone@1.3.1':
     resolution: {integrity: sha512-mUFwbeTqrVgDQxFveS+df2yfap6iuP20NAKAsBt5jDEoOTDew+zwLAOilHCeQJOVSvmgCX4ogqIrA0mnyr08yQ==}
 
-  '@videojs/core@10.7.0':
-    resolution: {integrity: sha512-B8lqQ0UN5HOiXRRBbGW6/Cl7iRat+XG7Ruq1anAHR0VDuWHOrgV7k1s3d5ViEru2QWVIaFeCCkork5jlIYE7Fg==}
+  '@videojs/core@10.7.1':
+    resolution: {integrity: sha512-zXLqxrPi19pE1pXSl1MlmRFEjivjuphRAqfBSni/7duVpLybU1vD81FepPlnfmWhirnFXgqlzvQ2MsNc3wwQzg==}
 
-  '@videojs/hlsjs-video@10.7.0':
-    resolution: {integrity: sha512-GMjV99UMxWBESE+tX6BMqURpT0V7Q+lIbPg3LTOOaz49BekkVQ5id2uA+Ayyua6wbrVoN/yQA4qC1OsRgTvPyg==}
+  '@videojs/hlsjs-video@10.7.1':
+    resolution: {integrity: sha512-iVOIfp3TfhzsARo0jB7d5lC8K2LHj6pYF09dBTjLOCYDjYroD9/jykGHRA/838Xko3DHnYWeuEylNb9UJ/JwDA==}
 
-  '@videojs/media@10.7.0':
-    resolution: {integrity: sha512-A2+Lg6KMIFAc7vU1Min2gS+tS5ChjYl3MOBrbmttfchBQgeVopVv9jll3lEMkO2zGo25TcmrbzoMaJRd+hvzFg==}
+  '@videojs/media@10.7.1':
+    resolution: {integrity: sha512-hR2zSbxhvgsDo+G8LLt6EK45YaNfg0QsUYjuUiZ1Zyl8YXVFKlOjgznEWIvOkO5syuEb15p+nqWpJJrV2q0yjw==}
 
-  '@videojs/native-hls-video@10.7.0':
-    resolution: {integrity: sha512-O2Q6KYd7H/MLm9NMB9ohavSTSfv583xLrVnSY6JtLWtvPR910Y5iPCXyMNp/58V0b0DU5e4QWtMiVNVCQDUrEg==}
+  '@videojs/native-hls-video@10.7.1':
+    resolution: {integrity: sha512-LOGBF5FMapZJ8mBuUoLvVCQzjjzB8sm/dIAREKeXuwm4ojB/eXllsA8QZVY6DLakNsnVkkGEHoBsjXYV0r1Z5A==}
 
-  '@videojs/react@10.7.0':
-    resolution: {integrity: sha512-yoAkn3chnHeQx4FJBleLvXZtaJscBd/UAdorSNRIQ7se/GO4lv2QIylvHlGkVOurwgFpCX9dRdEI76MPmhC1Vg==}
+  '@videojs/react@10.7.1':
+    resolution: {integrity: sha512-/7ruGCCZv046F0PbdRRyQpnrU1NVgOYYm3hBTkHLGqvP0eLg7o8RDHpvjbJYUEZUGTw+yBj2ffRSYtHUu8JgOQ==}
     peerDependencies:
-      '@videojs/cloudflare-video': 10.7.0
-      '@videojs/dailymotion-video': 10.7.0
-      '@videojs/dash-video': 10.7.0
-      '@videojs/google-analytics': 10.7.0
-      '@videojs/google-cast': 10.7.0
-      '@videojs/hlsjs-video': 10.7.0
-      '@videojs/hyperframes-video': 10.7.0
-      '@videojs/mixcloud-audio': 10.7.0
-      '@videojs/mux-audio': 10.7.0
-      '@videojs/mux-data': 10.7.0
-      '@videojs/mux-video': 10.7.0
-      '@videojs/playerjs-video': 10.7.0
-      '@videojs/shaka-video': 10.7.0
-      '@videojs/soundcloud-audio': 10.7.0
-      '@videojs/spotify-audio': 10.7.0
-      '@videojs/tiktok-video': 10.7.0
-      '@videojs/twitch-video': 10.7.0
-      '@videojs/vimeo-video': 10.7.0
-      '@videojs/wistia-video': 10.7.0
-      '@videojs/youtube-video': 10.7.0
+      '@videojs/cloudflare-video': 10.7.1
+      '@videojs/dailymotion-video': 10.7.1
+      '@videojs/dash-video': 10.7.1
+      '@videojs/google-analytics': 10.7.1
+      '@videojs/google-cast': 10.7.1
+      '@videojs/hlsjs-video': 10.7.1
+      '@videojs/hyperframes-video': 10.7.1
+      '@videojs/mixcloud-audio': 10.7.1
+      '@videojs/mux-audio': 10.7.1
+      '@videojs/mux-data': 10.7.1
+      '@videojs/mux-video': 10.7.1
+      '@videojs/playerjs-video': 10.7.1
+      '@videojs/shaka-video': 10.7.1
+      '@videojs/soundcloud-audio': 10.7.1
+      '@videojs/spotify-audio': 10.7.1
+      '@videojs/tiktok-video': 10.7.1
+      '@videojs/twitch-video': 10.7.1
+      '@videojs/vimeo-video': 10.7.1
+      '@videojs/wistia-video': 10.7.1
+      '@videojs/youtube-video': 10.7.1
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
@@ -2199,13 +2199,13 @@ packages:
       '@videojs/youtube-video':
         optional: true
 
-  '@videojs/spf@10.7.0':
-    resolution: {integrity: sha512-vN7cxIZ7OlV31mKZLSNhmpnmg/6DuTLkXZSbPjr38zC1nqMczU9+QM92dpJ5ikgJBvJ+dHHyx+pIhCcPm6LJcA==}
+  '@videojs/spf@10.7.1':
+    resolution: {integrity: sha512-7mGrc56AtJYexfQMpSvvYAj3sB3LQlNXbgEveHfotrx2engXGxKlR///I41T3qNVPOJ5lLJDCpHBKmzSpvh0dg==}
 
-  '@videojs/store@10.7.0':
-    resolution: {integrity: sha512-q36pxYfLgZlKgl5RfMD3QilFLMJpzHlxN2+njAKV1mCBhaAuUhhFQAZhdIcdgiYDVxbJY/beHQNDifKn8fJU6A==}
+  '@videojs/store@10.7.1':
+    resolution: {integrity: sha512-4Dz9L+SzswM+gp06huidmpY9ZxWeXPOf2F8AwyOjhQkDzUQoJLnQTeGBABe2yR8IerO+tmyJv/KSTJRnWyxUtw==}
     peerDependencies:
-      '@videojs/element': 10.7.0
+      '@videojs/element': 10.7.1
       react: ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
       '@videojs/element':
@@ -2213,14 +2213,14 @@ packages:
       react:
         optional: true
 
-  '@videojs/utils@10.7.0':
-    resolution: {integrity: sha512-jKO/wWaZzV5XmK7rgJW6qmubWMvZYax0CNdeRSRj+qEo565p5zWGBKIiGX0SXfSqOWG0ze419wHbkfntxo22Yw==}
+  '@videojs/utils@10.7.1':
+    resolution: {integrity: sha512-FNV9Q+8jLmIjnLN0WKOczzJn+5yxsK06+pMuf1z8CTwaLN8sOGVm3C7o+572uXrKOSuOz0+rVfaDvqz8XTayuw==}
 
-  '@videojs/vimeo-video@10.7.0':
-    resolution: {integrity: sha512-/Vk+3tM/+x+jOLZ+MhJN1z8FMFnvS8tsX87B+hzwtYC1Fos+Jv6s7KWay7d7XGnNQYLGJtzCU7+pN6bBibPFLw==}
+  '@videojs/vimeo-video@10.7.1':
+    resolution: {integrity: sha512-Jpq+lM2AE1yhY6dhK2EgXsB+wTBHzG6Qf+l+O93BHSUD67G2g38gxnekRVLlF2mLmnhaewI9DbCIXaIP9J9E3g==}
 
-  '@videojs/youtube-video@10.7.0':
-    resolution: {integrity: sha512-Tv/FIYbEFgphy74Cxl8pEUoWHGxVa+crw9iDIbagDH+RSsKMrQoduOHtJ8S3Pl11/MR0cCAaI5/yqkTH/IfahA==}
+  '@videojs/youtube-video@10.7.1':
+    resolution: {integrity: sha512-oe8PkIM2rLZdoDG18PJRaB1Qb1e7yBW0RQjCEMNd6p7ndjAMesFx5NuIiaXfIFG1GXdqZNdgoh3yfPZJHmVDBw==}
 
   '@vimeo/player@2.30.3':
     resolution: {integrity: sha512-3skwNetfstLG/KvbfrwhUDms3Cd68LfqbN2DNYijcMV+oPGf5GzekVBxNCrxbeLXyVZMNZCXWV0DQQAwcQJ/iA==}
@@ -2260,8 +2260,8 @@ packages:
   '@visx/vendor@4.0.0-alpha.0':
     resolution: {integrity: sha512-6I+MuqXBcv9jnlcVowHoHKSdk9gXTWkHLKyqBwRWg7LY6A3Ei8SHfubpqGV5rBUSppxMq2RszPJUS6w+H0YgmQ==}
 
-  '@vitejs/plugin-react@6.3.0':
-    resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
+  '@vitejs/plugin-react@6.3.1':
+    resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@rolldown/plugin-babel': ^0.1.7 || ^0.2.0 || ^0.3.0
@@ -4752,10 +4752,6 @@ packages:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
     engines: {node: '>= 0.4'}
 
-  postcss@8.5.33:
-    resolution: {integrity: sha512-RVHEU9/Pp1Fnjr/MpAJsZoADukCKhfIi15OunEYiGktIkYLkPVvC1sioWolGDS7XByMTx9m/IGbro0Js13zhnQ==}
-    engines: {node: ^10 || ^12 || >=14}
-
   postcss@8.5.34:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
@@ -4788,8 +4784,8 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -5271,10 +5267,6 @@ packages:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
 
-  source-map-js@1.2.4:
-    resolution: {integrity: sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==}
-    engines: {node: '>=6.0.0'}
-
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
@@ -5732,56 +5724,13 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  video.js@10.7.0:
-    resolution: {integrity: sha512-iMHDKiuCWKMzcXCT33eq4ZLqpByT78uELogG3Lz0d775CEhmaAHtmGjPqH9Mje667iWQ52LnQO74AOeRNLH9Fg==}
+  video.js@10.7.1:
+    resolution: {integrity: sha512-mH1rZLqDzmEUNRexxbPa85JvnP0Tf/YRCHEwq5hEX9Qzs8pAIOttbkG1TeiwmK7SKzuFSfiDBKhgntstUNrc4A==}
 
   vite-plugin-node-polyfills@0.28.0:
     resolution: {integrity: sha512-NXct/ci2ef4fRyCfTb8fk2HmR80Rv7icLd+cRH41TnUugDzdKMFKqFPpZYCFUInZMMem9bkLv5pkq02+7Xu7+w==}
     peerDependencies:
       vite: ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
-
-  vite@8.4.0:
-    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    hasBin: true
-    peerDependencies:
-      '@types/node': ^20.19.0 || >=22.12.0
-      '@vitejs/devtools': ^0.7.1 || ^0.8.0
-      esbuild: ^0.27.0 || ^0.28.0
-      jiti: '>=1.21.0'
-      less: ^4.0.0
-      sass: ^1.70.0
-      sass-embedded: ^1.70.0
-      stylus: '>=0.54.8'
-      sugarss: ^5.0.0
-      terser: ^5.16.0
-      tsx: ^4.8.1
-      yaml: ^2.4.2
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-      '@vitejs/devtools':
-        optional: true
-      esbuild:
-        optional: true
-      jiti:
-        optional: true
-      less:
-        optional: true
-      sass:
-        optional: true
-      sass-embedded:
-        optional: true
-      stylus:
-        optional: true
-      sugarss:
-        optional: true
-      terser:
-        optional: true
-      tsx:
-        optional: true
-      yaml:
-        optional: true
 
   vite@8.4.1:
     resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
@@ -7295,26 +7244,26 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-a11y@11.0.2(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))':
+  '@storybook/addon-a11y@11.0.2(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))':
     dependencies:
       axe-core: 4.14.1
-      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1)
+      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1)
 
-  '@storybook/addon-docs@11.0.2(@types/react@18.2.21)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))':
+  '@storybook/addon-docs@11.0.2(@types/react@18.2.21)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@18.2.21)(react@18.3.1)
       '@storybook/icons': 2.2.0(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
-      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1)
+      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1)
       unplugin: 2.3.11
     optionalDependencies:
       '@types/react': 18.2.21
 
-  '@storybook/builder-vite@11.0.2(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+  '@storybook/builder-vite@11.0.2(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
-      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1)
-      vite: 8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1)
+      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
   '@storybook/global@5.0.0': {}
 
@@ -7322,24 +7271,24 @@ snapshots:
     dependencies:
       react: 18.3.1
 
-  '@storybook/react-vite@11.0.2(@types/react-dom@18.3.7(@types/react@18.2.21))(@types/react@18.2.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))(typescript@5.9.3)(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+  '@storybook/react-vite@11.0.2(@types/react-dom@18.3.7(@types/react@18.2.21))(@types/react@18.2.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))(typescript@5.9.3)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
-      '@storybook/builder-vite': 11.0.2(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-      '@storybook/react': 11.0.2(@types/react-dom@18.3.7(@types/react@18.2.21))(@types/react@18.2.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))(typescript@5.9.3)
+      '@storybook/builder-vite': 11.0.2(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+      '@storybook/react': 11.0.2(@types/react-dom@18.3.7(@types/react@18.2.21))(@types/react@18.2.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))(typescript@5.9.3)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
-      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1)
+      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1)
       typescript: 5.9.3
-      vite: 8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
 
-  '@storybook/react@11.0.2(@types/react-dom@18.3.7(@types/react@18.2.21))(@types/react@18.2.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1))(typescript@5.9.3)':
+  '@storybook/react@11.0.2(@types/react-dom@18.3.7(@types/react@18.2.21))(@types/react@18.2.21)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1))(typescript@5.9.3)':
     dependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
-      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1)
+      storybook: 11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1)
       typescript: 5.9.3
     optionalDependencies:
       '@types/react': 18.2.21
@@ -7735,78 +7684,78 @@ snapshots:
 
   '@ungap/structured-clone@1.3.1': {}
 
-  '@videojs/core@10.7.0(react@18.3.1)':
+  '@videojs/core@10.7.1(react@18.3.1)':
     dependencies:
-      '@videojs/media': 10.7.0
-      '@videojs/store': 10.7.0(react@18.3.1)
-      '@videojs/utils': 10.7.0
-      video.js: 10.7.0
+      '@videojs/media': 10.7.1
+      '@videojs/store': 10.7.1(react@18.3.1)
+      '@videojs/utils': 10.7.1
+      video.js: 10.7.1
     transitivePeerDependencies:
       - '@videojs/element'
       - react
 
-  '@videojs/hlsjs-video@10.7.0':
+  '@videojs/hlsjs-video@10.7.1':
     dependencies:
-      '@videojs/media': 10.7.0
-      '@videojs/native-hls-video': 10.7.0
-      '@videojs/spf': 10.7.0
-      '@videojs/utils': 10.7.0
+      '@videojs/media': 10.7.1
+      '@videojs/native-hls-video': 10.7.1
+      '@videojs/spf': 10.7.1
+      '@videojs/utils': 10.7.1
       hls.js: 1.7.4
 
-  '@videojs/media@10.7.0':
+  '@videojs/media@10.7.1':
     dependencies:
-      '@videojs/utils': 10.7.0
+      '@videojs/utils': 10.7.1
 
-  '@videojs/native-hls-video@10.7.0':
+  '@videojs/native-hls-video@10.7.1':
     dependencies:
-      '@videojs/media': 10.7.0
-      '@videojs/spf': 10.7.0
-      '@videojs/utils': 10.7.0
+      '@videojs/media': 10.7.1
+      '@videojs/spf': 10.7.1
+      '@videojs/utils': 10.7.1
 
-  '@videojs/react@10.7.0(@videojs/hlsjs-video@10.7.0)(@videojs/vimeo-video@10.7.0)(@videojs/youtube-video@10.7.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@videojs/react@10.7.1(@videojs/hlsjs-video@10.7.1)(@videojs/vimeo-video@10.7.1)(@videojs/youtube-video@10.7.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@videojs/core': 10.7.0(react@18.3.1)
-      '@videojs/media': 10.7.0
-      '@videojs/native-hls-video': 10.7.0
-      '@videojs/spf': 10.7.0
-      '@videojs/store': 10.7.0(react@18.3.1)
-      '@videojs/utils': 10.7.0
+      '@videojs/core': 10.7.1(react@18.3.1)
+      '@videojs/media': 10.7.1
+      '@videojs/native-hls-video': 10.7.1
+      '@videojs/spf': 10.7.1
+      '@videojs/store': 10.7.1(react@18.3.1)
+      '@videojs/utils': 10.7.1
       react: 18.3.1
       react-compiler-runtime: 1.0.0(react@18.3.1)
       react-dom: 18.3.1(react@18.3.1)
     optionalDependencies:
-      '@videojs/hlsjs-video': 10.7.0
-      '@videojs/vimeo-video': 10.7.0
-      '@videojs/youtube-video': 10.7.0
+      '@videojs/hlsjs-video': 10.7.1
+      '@videojs/vimeo-video': 10.7.1
+      '@videojs/youtube-video': 10.7.1
     transitivePeerDependencies:
       - '@videojs/element'
 
-  '@videojs/spf@10.7.0':
+  '@videojs/spf@10.7.1':
     dependencies:
       '@svta/cml-error-codes': 0.1.2(@svta/cml-utils@1.8.0)
       '@svta/cml-utils': 1.8.0
-      '@videojs/media': 10.7.0
-      '@videojs/utils': 10.7.0
+      '@videojs/media': 10.7.1
+      '@videojs/utils': 10.7.1
       signal-polyfill: 0.2.3
 
-  '@videojs/store@10.7.0(react@18.3.1)':
+  '@videojs/store@10.7.1(react@18.3.1)':
     dependencies:
-      '@videojs/utils': 10.7.0
+      '@videojs/utils': 10.7.1
     optionalDependencies:
       react: 18.3.1
 
-  '@videojs/utils@10.7.0': {}
+  '@videojs/utils@10.7.1': {}
 
-  '@videojs/vimeo-video@10.7.0':
+  '@videojs/vimeo-video@10.7.1':
     dependencies:
-      '@videojs/media': 10.7.0
-      '@videojs/utils': 10.7.0
+      '@videojs/media': 10.7.1
+      '@videojs/utils': 10.7.1
       '@vimeo/player': 2.30.3
 
-  '@videojs/youtube-video@10.7.0':
+  '@videojs/youtube-video@10.7.1':
     dependencies:
-      '@videojs/media': 10.7.0
-      '@videojs/utils': 10.7.0
+      '@videojs/media': 10.7.1
+      '@videojs/utils': 10.7.1
 
   '@vimeo/player@2.30.3':
     dependencies:
@@ -7890,10 +7839,10 @@ snapshots:
       d3-time-format: 4.1.0
       internmap: 2.0.3
 
-  '@vitejs/plugin-react@6.3.0(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -7903,14 +7852,6 @@ snapshots:
       '@vitest/utils': 4.1.12
       chai: 6.3.0
       tinyrainbow: 3.2.0
-
-  '@vitest/mocker@4.1.12(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-    dependencies:
-      '@vitest/spy': 4.1.12
-      estree-walker: 3.0.3
-      magic-string: 0.30.21
-    optionalDependencies:
-      vite: 8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
   '@vitest/mocker@4.1.12(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
@@ -10902,12 +10843,6 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  postcss@8.5.33:
-    dependencies:
-      nanoid: 3.3.20
-      picocolors: 1.1.1
-      source-map-js: 1.2.4
-
   postcss@8.5.34:
     dependencies:
       nanoid: 3.3.20
@@ -10930,7 +10865,7 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier@3.10.1: {}
+  prettier@3.10.2: {}
 
   prisma@7.10.1(@types/node@25.9.12)(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3):
     dependencies:
@@ -11485,8 +11420,6 @@ snapshots:
 
   source-map-js@1.2.1: {}
 
-  source-map-js@1.2.4: {}
-
   source-map-js@1.3.0: {}
 
   source-map@0.5.7: {}
@@ -11532,7 +11465,7 @@ snapshots:
       es-errors: 1.3.0
       internal-slot: 1.1.0
 
-  storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.1)(react@18.3.1):
+  storybook@11.0.2(@types/react@18.2.21)(prettier@3.10.2)(react@18.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@18.3.1)
@@ -11541,7 +11474,7 @@ snapshots:
       oxc-resolver: 11.21.2
     optionalDependencies:
       '@types/react': 18.2.21
-      prettier: 3.10.1
+      prettier: 3.10.2
     transitivePeerDependencies:
       - react
 
@@ -11960,31 +11893,15 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  video.js@10.7.0: {}
+  video.js@10.7.1: {}
 
-  vite-plugin-node-polyfills@0.28.0(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)):
+  vite-plugin-node-polyfills@0.28.0(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)):
     dependencies:
       '@rollup/plugin-inject': 5.0.5
       node-stdlib-browser: 1.3.1
-      vite: 8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
     transitivePeerDependencies:
       - rollup
-
-  vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1):
-    dependencies:
-      lightningcss: 1.33.0
-      picomatch: 4.0.7
-      postcss: 8.5.33
-      rolldown: 1.3.4
-      tinyglobby: 0.2.17
-    optionalDependencies:
-      '@types/node': 25.9.12
-      esbuild: 0.28.2
-      fsevents: 2.3.3
-      jiti: 2.7.0
-      napi-windows-process-start-time: 0.1.0
-      tsx: 4.23.15
-      yaml: 2.9.1
 
   vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1):
     dependencies:
@@ -12001,34 +11918,6 @@ snapshots:
       napi-windows-process-start-time: 0.1.0
       tsx: 4.23.15
       yaml: 2.9.1
-
-  vitest@4.1.12(@types/node@25.9.12)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)):
-    dependencies:
-      '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-      '@vitest/pretty-format': 4.1.12
-      '@vitest/runner': 4.1.12
-      '@vitest/snapshot': 4.1.12
-      '@vitest/spy': 4.1.12
-      '@vitest/utils': 4.1.12
-      es-module-lexer: 2.3.2
-      expect-type: 1.4.0
-      magic-string: 0.30.21
-      obug: 2.2.1
-      pathe: 2.0.3
-      picomatch: 4.0.7
-      std-env: 4.3.0
-      tinybench: 2.9.0
-      tinyexec: 1.4.0
-      tinyglobby: 0.2.17
-      tinyrainbow: 3.2.0
-      vite: 8.4.0(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-      why-is-node-running: 2.3.0
-    optionalDependencies:
-      '@types/node': 25.9.12
-      jsdom: 29.1.1(@noble/hashes@1.8.0)
-    transitivePeerDependencies:
-      - msw
 
   vitest@4.1.12(@types/node@25.9.12)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)):
     dependencies:
