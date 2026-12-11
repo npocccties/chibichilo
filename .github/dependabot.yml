@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: npm
     # pnpm workspace はルートだけを指定する。ルートのジョブが server/ も含めて pnpm-lock.yaml ごと更新する。
     # /server も指定すると、同じ更新の PR が重なったり、server/package.json だけを変えて
-    # ロックファイルを更新しない PR が来たりする（dependabot-core #11487・#16680）
+    # ロックファイルを更新しない PR が来たりする（関連：dependabot-core #11487・#16680）
     directory: "/"
     schedule:
       interval: weekly
@@ -24,7 +24,7 @@ updates:
     groups:
       # prisma（CLI、devDependencies）と @prisma/*（本番の依存）は版を揃える必要があるため、1 つにまとめる。
       # 文書では「最初に当てはまるグループに入る」とあるが、実際は patterns のないグループが優先されることがあるため
-      # （dependabot-core #14576）、dev・prod から exclude-patterns で明示的に外す
+      # （関連：dependabot-core #14576）、dev・prod から exclude-patterns で明示的に外す。この挙動が直ったら見直す
       prisma:
         patterns: ["prisma", "@prisma/*"]
         update-types: [minor, patch]
