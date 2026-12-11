@@ -46,7 +46,7 @@
     "dotenv": "^17.4.2",
     "fastify": "^5.12.8",
     "http-errors": "^2.0.1",
-    "jose": "^6.2.18",
+    "jose": "^6.2.19",
     "json-schema-to-ts": "^3.1.1",
     "@json2csv/plainjs": "^7.0.8",
     "kuromoji": "^0.1.2",
@@ -61,7 +61,7 @@
     "strict-uri-encode": "^2.0.0",
     "thread-stream": "^4.2.1",
     "tsx": "^4.23.15",
-    "undici": "^8.13.1",
+    "undici": "^8.14.0",
     "yauzl": "^3.4.0",
     "yn": "^5.1.0"
   },
