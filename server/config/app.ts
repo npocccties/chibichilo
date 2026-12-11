@@ -40,8 +40,9 @@ async function app(fastify: FastifyInstance, options: Options) {
       directives: {
         defaultSrc: ["'self'"],
         imgSrc: ["'self'", "data:"],
-        scriptSrc: ["'self'"].concat(fastify.swaggerCSP.script),
-        styleSrc: ["'self'"].concat(fastify.swaggerCSP.style),
+        // @fastify/swagger-ui 6.1.5 で fastify.swaggerCSP はなくなった（中身はもともと空だった）
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'"],
       },
     },
     frameguard: false,
