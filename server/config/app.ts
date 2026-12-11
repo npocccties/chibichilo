@@ -40,8 +40,10 @@ async function app(fastify: FastifyInstance, options: Options) {
       directives: {
         defaultSrc: ["'self'"],
         imgSrc: ["'self'", "data:"],
-        scriptSrc: ["'self'"].concat(fastify.swaggerCSP.script),
-        styleSrc: ["'self'"].concat(fastify.swaggerCSP.style),
+        // swagger の画面は外部ファイルのスクリプト・スタイルだけを使うので 'self' で足りる
+        // （@fastify/swagger-ui は staticCSP が既定で無効なので、CSP はこの helmet の設定で決まる）
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'"],
       },
     },
     frameguard: false,
