@@ -70,6 +70,11 @@ function createFakeSessionModel() {
   return model;
 }
 
+/** テンプレートの SQL の文面を、値を ? にして空白をそろえる */
+function normalizeSql(query: TemplateStringsArray): string {
+  return query.join("?").replace(/\s+/g, " ").trim();
+}
+
 /**
  * PrismaClient の代わり。$transaction は、行をロックして書く道の SQL（SELECT ... FOR UPDATE、UPDATE）を
  * メモリ上の行で再現する（ロックそのものは再現しない。同時実行は本物の DB で確かめる）
@@ -78,16 +83,23 @@ function createFakePrisma() {
   const model = createFakeSessionModel();
   let transactions = 0;
   const tx = {
-    async $queryRaw(_query: TemplateStringsArray, sid: string) {
+    async $queryRaw(query: TemplateStringsArray, sid: string) {
+      // SQL の文面も確かめる（列の名前の打ち間違いやロックの抜けを見つけるため）
+      expect(normalizeSql(query)).toBe(
+        "SELECT data, expires_at FROM sessions WHERE sid = ? FOR UPDATE"
+      );
       const row = model.rows.get(sid);
       return row ? [{ data: row.data, expires_at: row.expiresAt }] : [];
     },
     async $executeRaw(
-      _query: TemplateStringsArray,
+      query: TemplateStringsArray,
       data: string,
       expiresAt: Date,
       sid: string
     ) {
+      expect(normalizeSql(query)).toBe(
+        "UPDATE sessions SET data = ?, expires_at = ? WHERE sid = ?"
+      );
       const row = model.rows.get(sid);
       if (!row) return 0;
       Object.assign(row, { data, expiresAt });
@@ -256,6 +268,33 @@ describe("compareAndSetSession", () => {
 
     await expectNotFound(save("s1", "s1", { value: "new" }));
     expect(model.rows.has("s1")).toBe(false);
+  });
+
+  test("ロックしたときに有効期限が切れていれば ENOENT にする", async () => {
+    const { model, save, transactionCount } = setup();
+    putRow(model, "s1", { value: "old" });
+    model.setBeforeUpdate(
+      once(() =>
+        putRow(model, "s1", { value: "other" }, new Date(Date.now() - 1))
+      )
+    );
+
+    await expectNotFound(save("s1", "s1", { value: "new" }));
+    expect(transactionCount()).toBe(1);
+  });
+
+  test("ロックしたときにデータが JSON として読めなければ ENOENT にする", async () => {
+    const { model, save, transactionCount } = setup();
+    putRow(model, "s1", { value: "old" });
+    model.setBeforeUpdate(
+      once(() => {
+        const row = model.rows.get("s1");
+        if (row) row.data = "{broken";
+      })
+    );
+
+    await expectNotFound(save("s1", "s1", { value: "new" }));
+    expect(transactionCount()).toBe(1);
   });
 
   test("DB のエラーは ENOENT にせず、そのまま伝える", async () => {

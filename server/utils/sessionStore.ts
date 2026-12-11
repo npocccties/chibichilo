@@ -1,3 +1,5 @@
+// @fastify/session 11.1.6 以降が保存先に求める compareAndSet を、@quixo3/prisma-session-store（3.1.21 時点で未対応）に足す。
+// 上流が compareAndSet に対応したら、この包みは外せる
 import type { SessionStore } from "@fastify/session";
 import { PrismaSessionStore } from "@quixo3/prisma-session-store";
 import type { PrismaClient } from "../generated/prisma/client.js";
@@ -63,6 +65,7 @@ function assertSameGeneration(
   try {
     storedSession = JSON.parse(stored.data);
   } catch {
+    // 読めないセッションは使えないので、ないものとして扱う（クッキーが消え、ログインし直しになる）
     throw sessionNotFound();
   }
   if (getGeneration(storedSession, sid) !== expectedGeneration) {
@@ -79,7 +82,8 @@ function getExpiration(session: { cookie?: { maxAge?: unknown } }): Date {
 /**
  * トランザクションの中で行をロックしてから、世代を確かめてセッションを置き換える。
  * ほかのリクエストの書き込みや破棄は、このトランザクションの確定まで待つ。
- * テーブルと列の名前は prisma/schema.prisma の model Session（sessions、sid、data、expires_at）に合わせている
+ * テーブルと列の名前は prisma/schema.prisma の model Session（sessions、sid、data、expires_at）に合わせている。
+ * テーブルはスキーマ名を付けずに書いているので、接続先の search_path（既定は public）にあること
  */
 export function createLockedCompareAndSet(
   prisma: PrismaClient
