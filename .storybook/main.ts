@@ -55,7 +55,10 @@ const config: StorybookConfig = {
   ],
   framework: {
     name: getAbsolutePath("@storybook/react-vite"),
-    options: {},
+    options: {
+      // public/ の取り込みを止めた、Storybook 用の Vite の設定（./vite.config.ts）を使う
+      builder: { viteConfigPath: join(__dirname, "vite.config.ts") },
+    },
   },
   async viteFinal(config) {
     return mergeConfig(config, {
