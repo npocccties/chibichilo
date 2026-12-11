@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import Sections from "./Sections";
 import { sections, user } from "samples";
 import { useActivityAtom } from "$store/activity";
@@ -19,7 +19,7 @@ const activityBySections = sections
     updatedAt: new Date(),
   }));
 
-const Template: Story<Parameters<typeof Sections>[0]> = (args) => {
+const Template: StoryFn<Parameters<typeof Sections>[0]> = (args) => {
   useActivityAtom(activityBySections);
   return <Sections {...args} />;
 };

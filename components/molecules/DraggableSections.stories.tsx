@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import { useState } from "react";
 import DraggableSections from "./DraggableSections";
 import type { SectionSchema } from "$server/models/book/section";
@@ -9,7 +9,7 @@ export default {
   component: DraggableSections,
 };
 
-const Template: Story<Parameters<typeof DraggableSections>[0]> = (args) => {
+const Template: StoryFn<Parameters<typeof DraggableSections>[0]> = (args) => {
   const [sections, setSections] = useState<SectionSchema[]>(initialSections);
   const handleSectionCreate = () => {
     setSections([...sections, { name: null, id: Date.now(), topics: [] }]);

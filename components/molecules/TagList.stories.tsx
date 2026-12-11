@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import TagList from "./TagList";
 import { bookmark, bookmarkTagMenu } from "$samples";

@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import SkipButton from "./SkipButton";
 
 export default {
@@ -7,7 +7,7 @@ export default {
   component: SkipButton,
 };
 
-export const Default: Story<ComponentProps<typeof SkipButton>> =
+export const Default: StoryFn<ComponentProps<typeof SkipButton>> =
   SkipButton.bind({});
 Default.args = {
   variant: "start",

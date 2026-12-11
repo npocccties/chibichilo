@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import TopicImport from "./TopicImport";
 import Slide from "@mui/material/Slide";
 import useScrollTrigger from "@mui/material/useScrollTrigger";
@@ -20,7 +20,7 @@ function SlideAppBar() {
   );
 }
 
-const Template: Story<Parameters<typeof TopicImport>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof TopicImport>[0]> = (args) => (
   <>
     <SlideAppBar />
     <TopicImport {...args} />

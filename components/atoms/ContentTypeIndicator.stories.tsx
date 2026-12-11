@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import ContentTypeIndicator from "./ContentTypeIndicator";
 
 export default {
@@ -6,9 +6,9 @@ export default {
   component: ContentTypeIndicator,
 };
 
-const Template: Story<Parameters<typeof ContentTypeIndicator>[0]> = (args) => (
-  <ContentTypeIndicator {...args} />
-);
+const Template: StoryFn<Parameters<typeof ContentTypeIndicator>[0]> = (
+  args
+) => <ContentTypeIndicator {...args} />;
 
 export const Default = Template.bind({});
 Default.args = {

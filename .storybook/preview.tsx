@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Preview } from "@storybook/react";
+import type { Preview } from "@storybook/react-vite";
 import { Provider } from "jotai";
 import {
   ThemeProvider as MuiThemeProvider,

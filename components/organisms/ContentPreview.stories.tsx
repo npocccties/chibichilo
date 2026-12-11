@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import { styled } from "@mui/material/styles";
 import ContentPreview from "./ContentPreview";
 import { topic, book } from "$samples";
@@ -11,7 +11,7 @@ const Wrapper = styled("div")(({ theme }) => ({
   gap: theme.spacing(2),
 }));
 
-const Template: Story<Parameters<typeof ContentPreview>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof ContentPreview>[0]> = (args) => (
   <Wrapper>
     {[...Array(10)].map((_value, index) => (
       <ContentPreview key={index} {...args} />

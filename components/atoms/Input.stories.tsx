@@ -1,9 +1,9 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import Input from "./Input";
 
 export default { title: "atoms/Input", component: Input };
 
-const Template: Story<Parameters<typeof Input>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof Input>[0]> = (args) => (
   <Input {...args} />
 );
 

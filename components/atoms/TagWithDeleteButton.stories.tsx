@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import TagWithDeleteButton from "./TagWithDeleteButton";
 import { bookmark } from "$samples";

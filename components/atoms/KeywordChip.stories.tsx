@@ -1,9 +1,9 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import KeywordChip from "./KeywordChip";
 
 export default { title: "atoms/KeywordChip", component: KeywordChip };
 
-const Template: Story<Parameters<typeof KeywordChip>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof KeywordChip>[0]> = (args) => (
   <KeywordChip {...args} />
 );
 

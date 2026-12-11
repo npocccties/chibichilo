@@ -1,8 +1,14 @@
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 import type { StorybookConfig } from "@storybook/react-vite";
 import { readdirSync } from "fs";
 import { mergeConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { dirname, join, resolve } from "path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const require = createRequire(import.meta.url);
 
 function getAbsolutePath(value: string) {
   return dirname(require.resolve(join(value, "package.json")));
@@ -37,7 +43,7 @@ const config: StorybookConfig = {
   stories: ["../components/**/*.stories.tsx"],
   addons: [
     getAbsolutePath("@storybook/addon-a11y"),
-    getAbsolutePath("@storybook/addon-essentials"),
+    getAbsolutePath("@storybook/addon-docs"),
   ],
   staticDirs: [
     { from: "../public/favicon.ico", to: "/favicon.ico" },
@@ -49,7 +55,10 @@ const config: StorybookConfig = {
   ],
   framework: {
     name: getAbsolutePath("@storybook/react-vite"),
-    options: {},
+    options: {
+      // public/ の取り込みを止めた、Storybook 用の Vite の設定（.storybook/vite.config.ts）を使う
+      builder: { viteConfigPath: join(__dirname, "vite.config.ts") },
+    },
   },
   async viteFinal(config) {
     return mergeConfig(config, {

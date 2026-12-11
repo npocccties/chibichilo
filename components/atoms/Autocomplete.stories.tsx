@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import Autocomplete from "./Autocomplete";
 import TextField from "$atoms/TextField";
 
@@ -7,7 +7,7 @@ export default {
   component: Autocomplete,
 };
 
-const Template: Story<Parameters<typeof Autocomplete>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof Autocomplete>[0]> = (args) => (
   <Autocomplete {...args} />
 );
 

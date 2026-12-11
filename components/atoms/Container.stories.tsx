@@ -1,10 +1,10 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import Box from "@mui/material/Box";
 import Container from "./Container";
 
 export default { title: "atoms/Container", component: Container };
 
-const Template: Story<Parameters<typeof Container>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof Container>[0]> = (args) => (
   <Container {...args} />
 );
 

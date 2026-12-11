@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import TopicForm from "./TopicForm";
 import { topic } from "$samples";
 import { useVideoTrackAtom } from "$store/videoTrack";
@@ -9,7 +9,7 @@ import type {
 
 export default { title: "organisms/TopicForm", component: TopicForm };
 
-const Template: Story<Parameters<typeof TopicForm>[0]> = (args) => {
+const Template: StoryFn<Parameters<typeof TopicForm>[0]> = (args) => {
   const { addVideoTrack, deleteVideoTrack } = useVideoTrackAtom();
   const handleSubtitleSubmit =
     (handler: (videoTrack: VideoTrackSchema) => void) =>

@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import Search from "./Search";
 import { useSearchAtom } from "$store/search";
 
@@ -7,7 +7,7 @@ export default {
   component: Search,
 };
 
-const Template: Story<Parameters<typeof Search>[0]> = (args) => {
+const Template: StoryFn<Parameters<typeof Search>[0]> = (args) => {
   const {
     query,
     target,

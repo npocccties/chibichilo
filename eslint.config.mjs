@@ -71,7 +71,6 @@ export default defineConfig([
       "react/display-name": "off",
       "react/prop-types": "off",
       "react/react-in-jsx-scope": "off",
-      "storybook/no-renderer-packages": "off",
       "react-hooks/set-state-in-effect": "off",
       "react-hooks/refs": "off",
       "react-hooks/immutability": "off",

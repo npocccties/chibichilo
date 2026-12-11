@@ -1,4 +1,4 @@
-import type { Story } from "@storybook/react";
+import type { StoryFn } from "@storybook/react-vite";
 import DeepLinkBooks from "./DeepLinkBooks";
 import { book, books } from "samples";
 
@@ -10,7 +10,7 @@ export default {
 
 const linkedBook = { ...book, editable: true };
 
-const Template: Story<Parameters<typeof DeepLinkBooks>[0]> = (args) => (
+const Template: StoryFn<Parameters<typeof DeepLinkBooks>[0]> = (args) => (
   <DeepLinkBooks {...args} />
 );
 
