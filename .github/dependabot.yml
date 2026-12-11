@@ -1,9 +1,10 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directories:
-      - "/"
-      - "/server"
+    # pnpm workspace はルートだけを指定する。ルートのジョブが server/ も含めて pnpm-lock.yaml ごと更新する。
+    # /server も指定すると、同じ更新の PR が重なったり、server/package.json だけを変えて
+    # ロックファイルを更新しない PR が来たりする（dependabot-core #11487・#16680）
+    directory: "/"
     schedule:
       interval: weekly
     # pnpm-workspace.yaml の minimumReleaseAge（7 日）と揃える。
@@ -21,17 +22,20 @@ updates:
       - dependency-name: "@fastify/session"
         versions: [">= 11.1.6"]
     groups:
-      # prisma（CLI、devDependencies）と @prisma/*（本番の依存）は版を揃える必要があるため、
-      # 開発用・本番用に分かれないよう先にまとめる（最初に当てはまるグループに入る）
+      # prisma（CLI、devDependencies）と @prisma/*（本番の依存）は版を揃える必要があるため、1 つにまとめる。
+      # 文書では「最初に当てはまるグループに入る」とあるが、実際は patterns のないグループが優先されることがあるため
+      # （dependabot-core #14576）、dev・prod から exclude-patterns で明示的に外す
       prisma:
         patterns: ["prisma", "@prisma/*"]
         update-types: [minor, patch]
       dev:
         dependency-type: development
         update-types: [minor, patch]
+        exclude-patterns: ["prisma", "@prisma/*"]
       prod:
         dependency-type: production
         update-types: [minor, patch]
+        exclude-patterns: ["prisma", "@prisma/*"]
       security:
         applies-to: security-updates
         patterns: ["*"]
