@@ -11,7 +11,6 @@ import {
 } from "$server/utils/env";
 import { sessionStore } from "$server/utils/prisma";
 import staticHandler from "$server/utils/staticHandler";
-import type { Options } from "$server/config/app";
 import app from "$server/config/app";
 import { setupZoomImportScheduler } from "$server/utils/zoom/importScheduler";
 
@@ -34,7 +33,7 @@ void fastify({ logger: isDev, trustProxy: true, ...options })
     basePath: API_BASE_PATH,
     allowOrigin: FRONTEND_ORIGIN === "" ? [] : [FRONTEND_ORIGIN],
     sessionSecret: SESSION_SECRET,
-    sessionStore: sessionStore as Options["sessionStore"],
+    sessionStore,
   })
   .listen({ port: PORT, host: "::" }); // TODO: UNIXドメインソケット(引数にファイルパスを指定)未対応
 
