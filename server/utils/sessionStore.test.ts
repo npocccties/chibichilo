@@ -1,7 +1,11 @@
 import Fastify from "fastify";
 import cookie from "@fastify/cookie";
 import session from "@fastify/session";
-import { compareAndSetSession, createSessionStore } from "./sessionStore";
+import {
+  compareAndSetSession,
+  createLockedCompareAndSet,
+  createSessionStore,
+} from "./sessionStore";
 import type { SessionModel } from "./sessionStore";
 
 type Row = { id: string; sid: string; data: string; expiresAt: Date };
@@ -66,15 +70,43 @@ function createFakeSessionModel() {
   return model;
 }
 
+/**
+ * PrismaClient の代わり。$transaction は、行をロックして書く道の SQL（SELECT ... FOR UPDATE、UPDATE）を
+ * メモリ上の行で再現する（ロックそのものは再現しない。同時実行は本物の DB で確かめる）
+ */
 function createFakePrisma() {
   const model = createFakeSessionModel();
+  let transactions = 0;
+  const tx = {
+    async $queryRaw(_query: TemplateStringsArray, sid: string) {
+      const row = model.rows.get(sid);
+      return row ? [{ data: row.data, expires_at: row.expiresAt }] : [];
+    },
+    async $executeRaw(
+      _query: TemplateStringsArray,
+      data: string,
+      expiresAt: Date,
+      sid: string
+    ) {
+      const row = model.rows.get(sid);
+      if (!row) return 0;
+      Object.assign(row, { data, expiresAt });
+      return 1;
+    },
+  };
+  const prisma = {
+    $connect: async () => undefined,
+    $disconnect: async () => undefined,
+    async $transaction<T>(fn: (client: typeof tx) => Promise<T>) {
+      transactions++;
+      return fn(tx);
+    },
+    session: model,
+  };
   return {
     model,
-    prisma: {
-      $connect: async () => undefined,
-      $disconnect: async () => undefined,
-      session: model,
-    },
+    prisma: prisma as unknown as Parameters<typeof createSessionStore>[0],
+    transactionCount: () => transactions,
   };
 }
 
@@ -85,6 +117,13 @@ function putRow(
   expiresAt = new Date(Date.now() + 60_000)
 ) {
   model.rows.set(sid, { id: sid, sid, data: JSON.stringify(data), expiresAt });
+}
+
+function readRow(
+  model: ReturnType<typeof createFakeSessionModel>,
+  sid: string
+): Record<string, unknown> {
+  return JSON.parse(model.rows.get(sid)?.data ?? "{}");
 }
 
 /** 1 回目だけ fn を呼ぶ */
@@ -102,8 +141,21 @@ async function expectNotFound(promise: Promise<void>) {
 }
 
 describe("compareAndSetSession", () => {
-  test("世代が一致すれば、データと有効期限を置き換える", async () => {
-    const model = createFakeSessionModel();
+  function setup() {
+    const { model, prisma, transactionCount } = createFakePrisma();
+    const save = (sid: string, generation: string, value: object) =>
+      compareAndSetSession(
+        model as SessionModel,
+        createLockedCompareAndSet(prisma),
+        sid,
+        generation,
+        value
+      );
+    return { model, save, transactionCount };
+  }
+
+  test("世代が一致すれば、ロックせずにデータと有効期限を置き換える", async () => {
+    const { model, save, transactionCount } = setup();
     putRow(model, "s1", {
       value: "old",
       __fastifySessionMetadata: { generation: "g1" },
@@ -114,70 +166,74 @@ describe("compareAndSetSession", () => {
       __fastifySessionMetadata: { generation: "g1" },
     };
 
-    await compareAndSetSession(model as SessionModel, "s1", "g1", next);
+    await save("s1", "g1", next);
 
-    const row = model.rows.get("s1");
-    expect(JSON.parse(row?.data ?? "{}")).toEqual(next);
-    expect(row?.expiresAt.valueOf()).toBeGreaterThan(Date.now());
+    expect(readRow(model, "s1")).toEqual(next);
+    expect(model.rows.get("s1")?.expiresAt.valueOf()).toBeGreaterThan(
+      Date.now()
+    );
+    expect(transactionCount()).toBe(0);
   });
 
   test("世代を持たない（更新の前に保存された）セッションは、ID を世代とみなす", async () => {
-    const model = createFakeSessionModel();
+    const { model, save } = setup();
     putRow(model, "s1", { value: "old" });
 
-    await compareAndSetSession(model as SessionModel, "s1", "s1", {
-      value: "new",
-    });
+    await save("s1", "s1", { value: "new" });
 
-    expect(JSON.parse(model.rows.get("s1")?.data ?? "{}")).toEqual({
-      value: "new",
-    });
+    expect(readRow(model, "s1")).toEqual({ value: "new" });
   });
 
   test("世代が違えば ENOENT にし、書き換えない", async () => {
-    const model = createFakeSessionModel();
+    const { model, save } = setup();
     putRow(model, "s1", {
       value: "old",
       __fastifySessionMetadata: { generation: "g2" },
     });
 
-    await expectNotFound(
-      compareAndSetSession(model as SessionModel, "s1", "g1", { value: "new" })
-    );
-    expect(JSON.parse(model.rows.get("s1")?.data ?? "{}").value).toBe("old");
+    await expectNotFound(save("s1", "g1", { value: "new" }));
+    expect(readRow(model, "s1").value).toBe("old");
   });
 
   test("セッションがないときは ENOENT にし、作らない", async () => {
-    const model = createFakeSessionModel();
+    const { model, save } = setup();
 
-    await expectNotFound(
-      compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
-    );
+    await expectNotFound(save("s1", "s1", { value: "new" }));
     expect(model.rows.has("s1")).toBe(false);
   });
 
   test("有効期限が切れたセッションは ENOENT にする", async () => {
-    const model = createFakeSessionModel();
+    const { model, save } = setup();
     putRow(model, "s1", { value: "old" }, new Date(Date.now() - 1));
 
-    await expectNotFound(
-      compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
-    );
+    await expectNotFound(save("s1", "s1", { value: "new" }));
   });
 
-  test("読んだあとに同じ世代のほかのリクエストが書き換えていても、読み直して保存する（後の書き込みが勝つ）", async () => {
-    const model = createFakeSessionModel();
-    putRow(model, "s1", { value: "old" });
-    model.setBeforeUpdate(once(() => putRow(model, "s1", { value: "other" })));
-
-    await compareAndSetSession(model as SessionModel, "s1", "s1", {
-      value: "new",
+  test("保存されたデータが JSON として読めないときは ENOENT にする", async () => {
+    const { model, save } = setup();
+    model.rows.set("s1", {
+      id: "s1",
+      sid: "s1",
+      data: "{broken",
+      expiresAt: new Date(Date.now() + 60_000),
     });
-    expect(JSON.parse(model.rows.get("s1")?.data ?? "{}").value).toBe("new");
+
+    await expectNotFound(save("s1", "s1", { value: "new" }));
   });
 
-  test("読んだあとに世代が変わっていれば（作り直しのあと）ENOENT にし、上書きしない", async () => {
-    const model = createFakeSessionModel();
+  test("読んだあとに同じ世代のほかのリクエストが書き換えていたら、行をロックして書き直す（後の書き込みが勝つ）", async () => {
+    const { model, save, transactionCount } = setup();
+    putRow(model, "s1", { value: "old" });
+    model.setBeforeUpdate(() => putRow(model, "s1", { value: "other" }));
+
+    await save("s1", "s1", { value: "new" });
+
+    expect(readRow(model, "s1").value).toBe("new");
+    expect(transactionCount()).toBe(1);
+  });
+
+  test("読んだあとに世代が変わっていれば（作り直しのあと）、ロックして確かめて ENOENT にし、上書きしない", async () => {
+    const { model, save, transactionCount } = setup();
     putRow(model, "s1", { value: "old" });
     model.setBeforeUpdate(
       once(() =>
@@ -188,65 +244,28 @@ describe("compareAndSetSession", () => {
       )
     );
 
-    await expectNotFound(
-      compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
-    );
-    expect(JSON.parse(model.rows.get("s1")?.data ?? "{}").value).toBe(
-      "regenerated"
-    );
+    await expectNotFound(save("s1", "s1", { value: "new" }));
+    expect(readRow(model, "s1").value).toBe("regenerated");
+    expect(transactionCount()).toBe(1);
   });
 
-  test("読んだあとにほかのリクエストが破棄していれば ENOENT にし、作り直さない", async () => {
-    const model = createFakeSessionModel();
+  test("読んだあとにほかのリクエストが破棄していれば、ロックして確かめて ENOENT にし、作り直さない", async () => {
+    const { model, save } = setup();
     putRow(model, "s1", { value: "old" });
     model.setBeforeUpdate(() => model.rows.delete("s1"));
 
-    await expectNotFound(
-      compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
-    );
+    await expectNotFound(save("s1", "s1", { value: "new" }));
     expect(model.rows.has("s1")).toBe(false);
   });
 
-  test("同じ世代の書き換えが続いてやり直しきれないときは、ENOENT ではないエラーにする（ログアウトさせない）", async () => {
-    const model = createFakeSessionModel();
-    putRow(model, "s1", { value: "old" });
-    let n = 0;
-    model.setBeforeUpdate(() => putRow(model, "s1", { value: `other${n++}` }));
-
-    const error = await compareAndSetSession(
-      model as SessionModel,
-      "s1",
-      "s1",
-      { value: "new" }
-    ).catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(Error);
-    expect((error as { code?: unknown }).code).not.toBe("ENOENT");
-  });
-
-  test("保存されたデータが JSON として読めないときは ENOENT にする", async () => {
-    const model = createFakeSessionModel();
-    model.rows.set("s1", {
-      id: "s1",
-      sid: "s1",
-      data: "{broken",
-      expiresAt: new Date(Date.now() + 60_000),
-    });
-
-    await expectNotFound(
-      compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
-    );
-  });
-
   test("DB のエラーは ENOENT にせず、そのまま伝える", async () => {
-    const model = createFakeSessionModel();
+    const { model, save } = setup();
     const dbError = new Error("database is unavailable");
     model.findUnique = async () => {
       throw dbError;
     };
 
-    await expect(
-      compareAndSetSession(model as SessionModel, "s1", "s1", { value: "new" })
-    ).rejects.toBe(dbError);
+    await expect(save("s1", "s1", { value: "new" })).rejects.toBe(dbError);
   });
 });
 
@@ -255,10 +274,7 @@ describe("createSessionStore", () => {
 
   async function buildApp() {
     const { prisma, model } = createFakePrisma();
-    const store = createSessionStore(
-      prisma as unknown as Parameters<typeof createSessionStore>[0],
-      { dbRecordIdIsSessionId: true }
-    );
+    const store = createSessionStore(prisma, { dbRecordIdIsSessionId: true });
     const fastify = Fastify();
     await fastify.register(cookie);
     await fastify.register(session, {
@@ -275,6 +291,22 @@ describe("createSessionStore", () => {
     });
     await fastify.ready();
     return { fastify, model };
+  }
+
+  function callCompareAndSet(
+    store: ReturnType<typeof createSessionStore>,
+    sid: string
+  ): Promise<unknown> {
+    return new Promise((resolve) =>
+      store.compareAndSet(
+        sid,
+        sid,
+        { value: "new" } as unknown as Parameters<
+          typeof store.compareAndSet
+        >[2],
+        (error) => resolve(error)
+      )
+    );
   }
 
   test("@fastify/session に保存先として登録でき、サーバーが起動する", async () => {
@@ -303,5 +335,30 @@ describe("createSessionStore", () => {
     } finally {
       await fastify.close();
     }
+  });
+
+  test("compareAndSet の DB のエラーは、内容を伏せたエラーにして渡す（ENOENT にはしない）", async () => {
+    const { prisma, model } = createFakePrisma();
+    const dbError = new Error("database is unavailable: connection details");
+    model.findUnique = async () => {
+      throw dbError;
+    };
+    const store = createSessionStore(prisma, { dbRecordIdIsSessionId: true });
+
+    const error = await callCompareAndSet(store, "s1");
+
+    expect(error).toBeInstanceOf(Error);
+    expect((error as Error).message).toBe("Failed to save the session");
+    expect((error as { code?: unknown }).code).not.toBe("ENOENT");
+    expect((error as Error).cause).toBe(dbError);
+  });
+
+  test("compareAndSet の ENOENT は、そのまま渡す", async () => {
+    const { prisma } = createFakePrisma();
+    const store = createSessionStore(prisma, { dbRecordIdIsSessionId: true });
+
+    const error = await callCompareAndSet(store, "missing");
+
+    expect(error).toMatchObject({ code: "ENOENT" });
   });
 });

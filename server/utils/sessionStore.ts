@@ -1,10 +1,11 @@
 import type { SessionStore } from "@fastify/session";
 import { PrismaSessionStore } from "@quixo3/prisma-session-store";
+import type { PrismaClient } from "../generated/prisma/client.js";
 
 /** @fastify/session がセッションに書き込む、世代の番号の置き場所 */
 const metadataKey = "__fastifySessionMetadata";
 
-/** @quixo3/prisma-session-store と同じ、cookie.maxAge がないときの有効期限 */
+/** @quixo3/prisma-session-store（3.1.21）と同じ、cookie.maxAge がないときの有効期限 */
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 type StoredSession = { data: string; expiresAt: Date };
@@ -18,15 +19,24 @@ export type SessionModel = {
   }): Promise<{ count: number }>;
 };
 
-type StoreParameters = ConstructorParameters<
+/** 行をロックしてから、世代を確かめてセッションを置き換える処理 */
+export type LockedCompareAndSet = (
+  sid: string,
+  expectedGeneration: string,
+  session: object
+) => Promise<void>;
+
+type SessionStoreOptions = ConstructorParameters<
   typeof PrismaSessionStore<"session">
->;
-type SessionStoreOptions = StoreParameters[1];
-type PrismaWithSession = StoreParameters[0] & { session: SessionModel };
+>[1];
 
 function sessionNotFound(): Error {
   const error = new Error("The session does not exist or has changed");
   return Object.assign(error, { code: "ENOENT" });
+}
+
+function isSessionNotFound(error: unknown): boolean {
+  return (error as { code?: unknown } | null)?.code === "ENOENT";
 }
 
 function getGeneration(session: unknown, sid: string): string {
@@ -37,57 +47,83 @@ function getGeneration(session: unknown, sid: string): string {
   return typeof generation === "string" ? generation : sid;
 }
 
+/**
+ * 保存されたセッションがあり、有効期限内で、世代が expectedGeneration と一致することを確かめる。
+ * そうでなければ（破棄や作り直しのあと）、code が ENOENT のエラーを投げる。
+ */
+function assertSameGeneration(
+  stored: StoredSession | null,
+  sid: string,
+  expectedGeneration: string
+): void {
+  if (!stored || stored.expiresAt.valueOf() <= Date.now()) {
+    throw sessionNotFound();
+  }
+  let storedSession: unknown;
+  try {
+    storedSession = JSON.parse(stored.data);
+  } catch {
+    throw sessionNotFound();
+  }
+  if (getGeneration(storedSession, sid) !== expectedGeneration) {
+    throw sessionNotFound();
+  }
+}
+
 function getExpiration(session: { cookie?: { maxAge?: unknown } }): Date {
   const maxAge = session.cookie?.maxAge;
   const ttl = typeof maxAge === "number" ? Math.floor(maxAge) : ONE_DAY_MS;
   return new Date(Date.now() + ttl);
 }
 
-/** 読み直してやり直す回数の上限 */
-const MAX_ATTEMPTS = 3;
+/**
+ * トランザクションの中で行をロックしてから、世代を確かめてセッションを置き換える。
+ * ほかのリクエストの書き込みや破棄は、このトランザクションの確定まで待つ。
+ * テーブルと列の名前は prisma/schema.prisma の model Session（sessions、sid、data、expires_at）に合わせている
+ */
+export function createLockedCompareAndSet(
+  prisma: PrismaClient
+): LockedCompareAndSet {
+  return (sid, expectedGeneration, session) =>
+    prisma.$transaction(async (tx) => {
+      const [row] = await tx.$queryRaw<{ data: string; expires_at: Date }[]>`
+        SELECT data, expires_at FROM sessions WHERE sid = ${sid} FOR UPDATE`;
+      assertSameGeneration(
+        row ? { data: row.data, expiresAt: row.expires_at } : null,
+        sid,
+        expectedGeneration
+      );
+      await tx.$executeRaw`
+        UPDATE sessions
+        SET data = ${JSON.stringify(session)}, expires_at = ${getExpiration(session)}
+        WHERE sid = ${sid}`;
+    });
+}
 
 /**
  * 保存されたセッションの世代が expectedGeneration と一致するときだけ、セッションを置き換える。
  * セッションがない・有効期限が切れている・世代が違う（破棄や作り直しのあと）ときは、
  * code が ENOENT のエラーを投げる（@fastify/session はクッキーを消す）。
  *
- * 書き込みは、読んだときの data のままの行だけを更新する。読んでから書くまでの間に
- * ほかのリクエストが書き換えていたら、読み直して世代を確かめ、同じ世代ならやり直す
- * （同じ世代の同時の書き込みは後の書き込みが勝つ。@fastify/session の見本の保存先と同じ）。
+ * ふだんはロックせず、読んだときの data のままの行だけを更新する。ほかのリクエストと重なって
+ * 更新できなかったときだけ、行をロックして書き直す（lockedCompareAndSet）。重なっても、
+ * 同じ世代なら後の書き込みが勝つ（@fastify/session の見本の保存先と同じ）。
  */
 export async function compareAndSetSession(
   model: SessionModel,
+  lockedCompareAndSet: LockedCompareAndSet,
   sid: string,
   expectedGeneration: string,
   session: object
 ): Promise<void> {
-  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    const stored = await model.findUnique({ where: { sid } });
-    if (!stored || stored.expiresAt.valueOf() <= Date.now()) {
-      throw sessionNotFound();
-    }
-
-    let storedSession: unknown;
-    try {
-      storedSession = JSON.parse(stored.data);
-    } catch {
-      throw sessionNotFound();
-    }
-    if (getGeneration(storedSession, sid) !== expectedGeneration) {
-      throw sessionNotFound();
-    }
-
-    const { count } = await model.updateMany({
-      where: { sid, data: stored.data },
-      data: {
-        data: JSON.stringify(session),
-        expiresAt: getExpiration(session),
-      },
-    });
-    if (count === 1) return;
-  }
-  // ENOENT にすると利用者がログアウトするので、このリクエストだけ失敗させる
-  throw new Error("The session was updated concurrently too many times");
+  const stored = await model.findUnique({ where: { sid } });
+  assertSameGeneration(stored, sid, expectedGeneration);
+  const { count } = await model.updateMany({
+    where: { sid, data: stored?.data ?? "" },
+    data: { data: JSON.stringify(session), expiresAt: getExpiration(session) },
+  });
+  if (count === 1) return;
+  await lockedCompareAndSet(sid, expectedGeneration, session);
 }
 
 /**
@@ -95,16 +131,18 @@ export async function compareAndSetSession(
  * @fastify/session 11.1.6 以降が必須とする compareAndSet を足している。
  * compareAndSet は、PrismaSessionStore の既定（JSON の直列化、session のモデル、cookie.maxAge
  * による有効期限）を前提にしているので、それを変える設定は受け付けない。
- * DB のエラーは、ENOENT にせずそのまま @fastify/session に渡す（そのリクエストが 500 になる）
+ * compareAndSet の DB のエラーは、ENOENT（ログアウト）にはせず、内容を伏せたエラーにして渡す
+ * （そのリクエストが 500 になる。元のエラーは cause に残す）
  */
 export function createSessionStore(
-  prisma: PrismaWithSession,
+  prisma: PrismaClient,
   options: Omit<
     SessionStoreOptions,
     "serializer" | "ttl" | "roundTTL" | "sessionModelName"
   >
 ): SessionStore {
   const store = new PrismaSessionStore(prisma, options);
+  const lockedCompareAndSet = createLockedCompareAndSet(prisma);
   return {
     get(sid, callback) {
       void store.get(sid, (error, session) =>
@@ -124,12 +162,18 @@ export function createSessionStore(
     compareAndSet(sid, expectedGeneration, session, callback) {
       compareAndSetSession(
         prisma.session,
+        lockedCompareAndSet,
         sid,
         expectedGeneration,
         session
       ).then(
         () => callback(),
-        (error: unknown) => callback(error)
+        (error: unknown) =>
+          callback(
+            isSessionNotFound(error)
+              ? error
+              : new Error("Failed to save the session", { cause: error })
+          )
       );
     },
   };
