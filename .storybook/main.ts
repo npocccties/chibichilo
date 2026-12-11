@@ -3,7 +3,6 @@ import { createRequire } from "node:module";
 import type { StorybookConfig } from "@storybook/react-vite";
 import { readdirSync } from "fs";
 import { mergeConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
 import { dirname, join, resolve } from "path";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -62,7 +61,6 @@ const config: StorybookConfig = {
   },
   async viteFinal(config) {
     return mergeConfig(config, {
-      plugins: [tsconfigPaths({ root: projectRoot })],
       resolve: {
         alias: createAliases(),
       },

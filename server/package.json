@@ -74,7 +74,6 @@
     "@types/spdx-expression-parse": "^4.0.0",
     "@types/strict-uri-encode": "^2.0.2",
     "@types/yauzl": "^3.4.0",
-    "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^4.1.12",
     "npm-run-all2": "^9.1.0",
     "pino-pretty": "^13.2.0",
