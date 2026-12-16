@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -11,7 +11,7 @@ import { VimeoVideo } from "@videojs/react/media/vimeo-video";
 import type { VideoJsTextTrackList } from "$types/videoJsPlayer";
 import type { VideoMedia } from "$utils/video/media";
 import { useMediaBind } from "$utils/video/useMediaBind";
-import { exitFullscreenWithin } from "$utils/video/exitFullscreenWithin";
+import { useExitFullscreenWhenInactive } from "$utils/video/useExitFullscreenWhenInactive";
 import CaptionsLanguageAnnouncer from "./CaptionsLanguageAnnouncer";
 import CaptionsMenu from "./CaptionsMenu";
 import FullWindowButton, { FALLBACK_ATTR } from "./FullWindowButton";
@@ -229,13 +229,9 @@ function Video({
   const [fullWindow, setFullWindow] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // 全画面のままトピックを移ると、隠れたプレイヤーが全画面のまま残って画面を操作できなくなるので、
-  // 隠れたら全画面（ブラウザの全画面と、全画面の代わりの仕組み）を解除する
-  useEffect(() => {
-    if (active) return;
-    setFullWindow(false);
-    exitFullscreenWithin(containerRef.current);
-  }, [active]);
+  useExitFullscreenWhenInactive(active, containerRef, () =>
+    setFullWindow(false)
+  );
 
   return (
     <Box

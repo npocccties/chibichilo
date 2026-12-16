@@ -4,9 +4,26 @@ type WebkitDocument = Document & {
 };
 
 type WebkitVideoElement = HTMLVideoElement & {
+  webkitPresentationMode?: string;
+  webkitSetPresentationMode?: (mode: string) => void;
   webkitDisplayingFullscreen?: boolean;
   webkitExitFullscreen?: () => void;
 };
+
+/** iPhone の Safari の、video 要素だけの全画面を解除する */
+function exitVideoPresentationFullscreen(video: WebkitVideoElement): void {
+  // Video.js 10 は webkitSetPresentationMode("fullscreen") で全画面にし、"inline" で戻すので、それに合わせる
+  if (
+    video.webkitPresentationMode === "fullscreen" &&
+    typeof video.webkitSetPresentationMode === "function"
+  ) {
+    video.webkitSetPresentationMode("inline");
+    return;
+  }
+  if (video.webkitDisplayingFullscreen) {
+    video.webkitExitFullscreen?.();
+  }
+}
 
 /**
  * container の中の要素がブラウザの全画面になっていれば、全画面を解除する。
@@ -27,11 +44,7 @@ export function exitFullscreenWithin(container: Element | null): void {
     }
   }
 
-  // iPhone の Safari は、要素の全画面の代わりに video 要素だけの全画面（webkitEnterFullscreen）を使う
   for (const video of container.querySelectorAll("video")) {
-    const webkitVideo = video as WebkitVideoElement;
-    if (webkitVideo.webkitDisplayingFullscreen) {
-      webkitVideo.webkitExitFullscreen?.();
-    }
+    exitVideoPresentationFullscreen(video as WebkitVideoElement);
   }
 }
