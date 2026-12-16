@@ -1,0 +1,26 @@
+diff --git a/dist/default/dom/store/features/fullscreen.js b/dist/default/dom/store/features/fullscreen.js
+index d91c5e248177b5a2725d1083ed57b3cede5dc421..b199b2ae660d658a995da42981a9db63ab8632b1 100644
+--- a/dist/default/dom/store/features/fullscreen.js
++++ b/dist/default/dom/store/features/fullscreen.js
+@@ -25,6 +25,8 @@ const fullscreenFeature = definePlayerFeature({
+ 		sync();
+ 		listen(document, "fullscreenchange", sync, { signal });
+ 		listen(document, "webkitfullscreenchange", sync, { signal });
++		// chibichilo: Vimeo は全画面の状態を、ページの fullscreenchange より後にメディアの fullscreenchange で知らせるため、そのときも確かめ直す（npocccties/chibichilo#1187）
++		listen(media, "fullscreenchange", sync, { signal });
+ 		if ("webkitPresentationMode" in media) listen(media, "webkitpresentationmodechanged", sync, { signal });
+ 	}
+ });
+diff --git a/dist/dev/dom/store/features/fullscreen.js b/dist/dev/dom/store/features/fullscreen.js
+index aeb2f8ff8b09dc8caed24f77edc9964450e39b65..f09c56dffc70b1c459ece46ebc6abf09a67fac3f 100644
+--- a/dist/dev/dom/store/features/fullscreen.js
++++ b/dist/dev/dom/store/features/fullscreen.js
+@@ -25,6 +25,8 @@ const fullscreenFeature = definePlayerFeature({
+ 		sync();
+ 		listen(document, "fullscreenchange", sync, { signal });
+ 		listen(document, "webkitfullscreenchange", sync, { signal });
++		// chibichilo: Vimeo は全画面の状態を、ページの fullscreenchange より後にメディアの fullscreenchange で知らせるため、そのときも確かめ直す（npocccties/chibichilo#1187）
++		listen(media, "fullscreenchange", sync, { signal });
+ 		if ("webkitPresentationMode" in media) listen(media, "webkitpresentationmodechanged", sync, { signal });
+ 	}
+ });

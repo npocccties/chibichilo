@@ -22,3 +22,9 @@ allowBuilds:
   sharp: true
   ssh2: true
   unrs-resolver: true
+
+# Video.js 10 の不具合の回避。Vimeo の全画面のボタンが「全画面表示解除」のまま戻らない（#1187）。
+# 版を指定せず、どの版にも当てる（版を指定すると、Video.js の更新のたびにインストールが止まるため）。
+# 当てる先の行が変わるとインストールが止まる。Video.js 側で直っていれば消し、直っていなければ新しい版に合わせて作り直す
+patchedDependencies:
+  "@videojs/core": patches/@videojs__core.patch
