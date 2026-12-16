@@ -70,6 +70,7 @@ export default function VideoPlayer({
           poster={videoInstance.poster}
           tracks={videoInstance.tracks}
           onMediaChange={handleMediaChange}
+          active={!hidden}
         />
       </Suspense>
     </Box>

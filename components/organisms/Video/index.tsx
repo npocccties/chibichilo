@@ -213,6 +213,9 @@ export default function Video({
               position: String(topic.id) === id ? "sticky" : "static",
               top: String(topic.id) === id ? (isMobile ? 0 : "56px") : "auto",
               zIndex: String(topic.id) === id ? 10 : "auto",
+              // 全画面の代わりの仕組み（iPhone の YouTube・Vimeo）の間は、上部のメニューより上に出す。
+              // 内側の position: fixed の要素は、この要素の z-index の中に閉じ込められるため
+              "&:has(.chibichilo-full-window)": { zIndex: "modal" },
               backgroundColor:
                 String(topic.id) === id ? "#ffffff" : "transparent",
             }}

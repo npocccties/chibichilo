@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -11,6 +11,7 @@ import { VimeoVideo } from "@videojs/react/media/vimeo-video";
 import type { VideoJsTextTrackList } from "$types/videoJsPlayer";
 import type { VideoMedia } from "$utils/video/media";
 import { useMediaBind } from "$utils/video/useMediaBind";
+import { useExitFullscreenWhenInactive } from "$utils/video/useExitFullscreenWhenInactive";
 import CaptionsLanguageAnnouncer from "./CaptionsLanguageAnnouncer";
 import CaptionsMenu from "./CaptionsMenu";
 import FullWindowButton, { FALLBACK_ATTR } from "./FullWindowButton";
@@ -132,6 +133,8 @@ type Props = {
   poster?: string;
   tracks?: VideoJsTextTrackList;
   onMediaChange?: (media: VideoMedia | null) => void;
+  /** 表示中のトピックのプレイヤーか。false になったら（隠れたら）全画面を解除する */
+  active?: boolean;
 };
 
 function TrackElements({ tracks }: { tracks?: VideoJsTextTrackList }) {
@@ -214,12 +217,25 @@ function Skin({
 }
 
 /** Video.js プレイヤー本体 */
-function Video({ src, kind, poster, tracks, onMediaChange }: Props) {
+function Video({
+  src,
+  kind,
+  poster,
+  tracks,
+  onMediaChange,
+  active = true,
+}: Props) {
   const needsRemoteSubtitles = kind === "youtube" || kind === "vimeo";
   const [fullWindow, setFullWindow] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useExitFullscreenWhenInactive(active, containerRef, () =>
+    setFullWindow(false)
+  );
 
   return (
     <Box
+      ref={containerRef}
       sx={containerSx}
       className={fullWindow ? "chibichilo-full-window" : undefined}
     >
