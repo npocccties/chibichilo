@@ -90,7 +90,8 @@ const containerSx: SxProps<Theme> = {
   },
   // Vimeo のピクチャーインピクチャーは、パソコン・Android の Chrome で再生のエラーの画面になる。
   // 埋め込みの中で「ボタンを押した直後」として扱われないためとみられる（vimeo/player.js#734）。
-  // 正常に動く iPhone（全画面の代わりの仕組みを使う環境）以外では隠す
+  // 正常に動く iPhone（全画面の代わりの仕組みを使う環境）以外では隠す。Mac の Safari・Firefox・iPad などは未確認だが、一律に隠す。
+  // Vimeo・Video.js 側で直ったら、このスタイルを消す
   [`& .chibichilo-vimeo:not([${FALLBACK_ATTR}]) .media-pip-button`]: {
     display: "none",
   },
