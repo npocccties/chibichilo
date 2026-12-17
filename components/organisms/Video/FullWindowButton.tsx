@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FullscreenEnterIcon, FullscreenExitIcon } from "@videojs/react/icons";
 
-/** 付いている間は VideoSkin の全画面ボタンを隠す（Video.tsx のスタイル） */
+/**
+ * 付いている間は VideoSkin の全画面ボタンを隠す（Video.tsx のスタイル）。
+ * Video.tsx では、Vimeo のピクチャーインピクチャーのボタンを iPhone だけで表示する判定にも使っている
+ */
 export const FALLBACK_ATTR = "data-chibichilo-full-window-fallback";
 
 type Props = {
