@@ -29,7 +29,7 @@ const containerSx: SxProps<Theme> = {
   "& .media-default-skin, & .video-skin": {
     "--media-border-radius": "0",
     // 右クリックのメニュー（Video.js 10.9 から）の背景は、既定では半透明で、下をぼかして読みやすくする作り。
-    // このアプリではぼかしが効かず、暗い動画の上で文字が読めないため、不透明にする。
+    // 検証環境での確認では、ぼかしが効かずに下の動画が透け、暗い動画の上で文字が読めなかったため、不透明にする（ぼかしが効かない理由は未調査）。
     // 色は Video.js の既定から透明度だけを除いたもの
     "--media-context-menu": "#242424",
     "@supports (color: light-dark(red, red))": {
@@ -100,7 +100,8 @@ const containerSx: SxProps<Theme> = {
   // 正常に動く iPhone（全画面の代わりの仕組みを使う環境）以外では隠す。Mac の Safari・Firefox・iPad などは未確認だが、一律に隠す。
   // Vimeo・Video.js 側で直ったら、このスタイルを消す
   // 右クリックのメニュー（Video.js 10.9 から）の項目には、ボタンと違って種類のクラスも読み上げ用の名前もないため、
-  // ピクチャーインピクチャーのキーボードの操作（i）の目印で見分けて隠す。Video.js 側でこの目印が変わると隠れなくなる
+  // ピクチャーインピクチャーのキーボードの操作（i）の目印で見分けて隠す。目印は、スキンの VideoHotkeys に登録されたキーから作られる。
+  // Video.js 側でこのキーが変わったり、登録されなくなったりすると隠れなくなるため、Video.js の更新のときに確かめる
   [`& .chibichilo-vimeo:not([${FALLBACK_ATTR}]) :is(.media-pip-button, .media-context-menu-item[aria-keyshortcuts="i"])`]:
     {
       display: "none",
