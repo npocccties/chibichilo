@@ -99,9 +99,12 @@ const containerSx: SxProps<Theme> = {
   // 埋め込みの中で「ボタンを押した直後」として扱われないためとみられる（vimeo/player.js#734）。
   // 正常に動く iPhone（全画面の代わりの仕組みを使う環境）以外では隠す。Mac の Safari・Firefox・iPad などは未確認だが、一律に隠す。
   // Vimeo・Video.js 側で直ったら、このスタイルを消す
-  [`& .chibichilo-vimeo:not([${FALLBACK_ATTR}]) .media-pip-button`]: {
-    display: "none",
-  },
+  // 右クリックのメニュー（Video.js 10.9 から）の項目には、ボタンと違って種類のクラスも読み上げ用の名前もないため、
+  // ピクチャーインピクチャーのキーボードの操作（i）の目印で見分けて隠す。Video.js 側でこの目印が変わると隠れなくなる
+  [`& .chibichilo-vimeo:not([${FALLBACK_ATTR}]) :is(.media-pip-button, .media-context-menu-item[aria-keyshortcuts="i"])`]:
+    {
+      display: "none",
+    },
   "&.chibichilo-full-window": {
     position: "fixed",
     inset: 0,
