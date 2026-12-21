@@ -28,6 +28,13 @@ const containerSx: SxProps<Theme> = {
   // Video.js デフォルトスキンは --media-border-radius: 2rem
   "& .media-default-skin, & .video-skin": {
     "--media-border-radius": "0",
+    // 右クリックのメニュー（Video.js 10.9 から）の背景は、既定では半透明で、下をぼかして読みやすくする作り。
+    // このアプリではぼかしが効かず、暗い動画の上で文字が読めないため、不透明にする。
+    // 色は Video.js の既定から透明度だけを除いたもの
+    "--media-context-menu": "#242424",
+    "@supports (color: light-dark(red, red))": {
+      "--media-context-menu": "light-dark(oklch(97% 0 0), oklch(25% 0 0))",
+    },
   },
   "& video, & iframe": {
     width: "100%",
