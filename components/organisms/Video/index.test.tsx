@@ -120,6 +120,12 @@ async function show(book: BookSchema) {
   });
 }
 
+/** 別の画面に移る (プレイヤーのプールなどの store は残る) */
+function leave() {
+  act(() => root.unmount());
+  root = createRoot(container);
+}
+
 const players = () =>
   Array.from(container.querySelectorAll<HTMLElement>("[data-testid=player]"));
 const alive = () => mounted.filter((record) => record.alive);
@@ -204,6 +210,52 @@ describe("動画の差し替え", () => {
       newMedia.dispatchEvent(new Event("loadedmetadata"));
     });
     expect(tracker?.player).toBe(newMedia);
+  });
+
+  it("画面を離れて戻ると、新しいデータが届いたあとに、差し替えた後の動画を表示する", async () => {
+    const before = bookOf("https://vimeo.com/", "https://vimeo.com/1");
+    await show(before);
+    leave();
+    expect(alive()).toHaveLength(0);
+
+    // 戻った直後は、手元に残っている古いデータで表示される
+    await show(before);
+    await show(bookOf("https://vimeo.com/", "https://vimeo.com/2"));
+
+    expect(players().map(({ dataset }) => dataset.src)).toEqual([
+      "https://vimeo.com/2",
+    ]);
+    expect(alive()).toHaveLength(1);
+    expect(tracker?.player).toBe(alive()[0].media);
+  });
+
+  it("画面を離れて戻ったときも、離れる前のプレイヤーを追跡し続けない", async () => {
+    await show(bookOf("https://vimeo.com/", "https://vimeo.com/1"));
+    expect(tracker).toBeDefined();
+    leave();
+
+    next.readyState = 0;
+    await show(bookOf("https://vimeo.com/", "https://vimeo.com/2"));
+    expect(tracker).toBeUndefined();
+  });
+
+  it("別のトピックの動画が差し替えられても、表示中のプレイヤーの追跡を続ける", async () => {
+    const withSecondTopic = (url: string) => {
+      const book = bookOf("https://vimeo.com/", "https://vimeo.com/1");
+      const [topic] = book.sections[0].topics;
+      const second = { ...topic, id: 2, resource: { ...topic.resource, url } };
+      book.sections[0].topics.push(second);
+      return book;
+    };
+    // 2 つのトピックが同じ動画を使っている
+    await show(withSecondTopic("https://vimeo.com/1"));
+    const current = tracker;
+    expect(current).toBeDefined();
+
+    await show(withSecondTopic("https://vimeo.com/2"));
+
+    expect(mounted).toHaveLength(3);
+    expect(tracker).toBe(current);
   });
 
   it("Wowza の accessToken だけが変わったときは、視聴中のプレイヤーを作り直さない", async () => {

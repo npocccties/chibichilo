@@ -5,7 +5,7 @@ import { isVideoResource } from "$utils/videoResource";
 import getVideoInstance from "$utils/video/getVideoInstance";
 import { safePause } from "$utils/video/media";
 import { pauseOtherVideos } from "$utils/video/pauseOthers";
-import { untrackPlayerAtom } from "$store/playerTracker";
+import { untrackUnusedPlayerAtom } from "$store/playerTracker";
 
 /** 動画プレイヤーオブジェクトプール (トピックID(10進数文字列)または動画URLをキーとして使用) */
 const videoAtom = atom<{
@@ -53,10 +53,14 @@ const preloadVideoAtom = atom(
     const current = get(videoAtom).video;
     const { video, changed, replaced } = createVideoPool(sections, current);
     if (!changed) return;
-    for (const { media } of replaced) {
-      if (!media) continue;
-      safePause(media);
-      set(untrackPlayerAtom, media);
+    if (replaced.length > 0) {
+      for (const { media } of replaced) safePause(media);
+      // NOTE: 画面を離れて戻ったときは、古いプレイヤーの media はすでに null に
+      // なっているため、残っているプレイヤーと照らし合わせて追跡を外す
+      set(
+        untrackUnusedPlayerAtom,
+        Array.from(video.values(), ({ media }) => media)
+      );
     }
     set(videoAtom, { video });
   }
