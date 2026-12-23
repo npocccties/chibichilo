@@ -5,6 +5,10 @@ overrides:
   normalize-package-data>resolve: 1.22.1
   # React 18 と MUI v7 併用時の react-is バージョン不整合を防ぐ
   react-is: "$react"
+  # 脆弱性の修正版を使う（親パッケージが古い版に固定しているため）。親が修正版以上を使うようになったら消す
+  prisma>mysql2: ^3.25.0 # GHSA-f763-mv98-7rv9
+  "@prisma/config>effect": ^3.22.1 # GHSA-7589-6fvf-x4pw
+  multimatch>minimatch: ^11.0.8 # GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249
 
 # 公開から 7 日経過したバージョンのみ解決する（分単位: 7 * 24 * 60）
 minimumReleaseAge: 10080
