@@ -6,7 +6,10 @@ export type VideoProviderType = "youtube" | "vimeo" | "wowza";
 
 export type VideoInstance = {
   type: VideoProviderType;
+  /** 再生に使う URL (Wowza では accessToken を含む) */
   url: string;
+  /** accessToken を含まない動画の URL。動画が差し替えられたかどうかの判定に使う */
+  resourceUrl: string;
   /** Video.js の media。マウント後に設定される */
   media: VideoMedia | null;
   poster?: string;
