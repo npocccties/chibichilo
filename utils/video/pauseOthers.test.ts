@@ -7,6 +7,7 @@ function createInstance(media: VideoInstance["media"]): VideoInstance {
   return {
     type: "wowza",
     url: "https://example.com/video.m3u8",
+    resourceUrl: "https://example.com/video.m3u8",
     media,
     stopTimeOver: false,
     firstPlay: true,

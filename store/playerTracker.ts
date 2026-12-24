@@ -23,6 +23,16 @@ const playerTrackingAtom = atom<
   }
 );
 
+/** 追跡中のプレイヤーが、使用中のプレイヤーに含まれなければ、追跡をやめる */
+export const untrackUnusedPlayerAtom = atom(
+  null,
+  (get, set, playersInUse: (ChibichiloPlayer | null)[]) => {
+    const tracker = get(playerTrackerAtom);
+    if (!tracker || playersInUse.includes(tracker.player)) return;
+    set(playerTrackingAtom, { player: undefined });
+  }
+);
+
 export function usePlayerTrackerAtom() {
   return useAtomValue(playerTrackerAtom);
 }

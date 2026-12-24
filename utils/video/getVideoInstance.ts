@@ -8,6 +8,8 @@ function createVideoInstance(
   type: VideoInstance["type"],
   url: string,
   options?: {
+    /** accessToken を含まない動画の URL (省略時は url と同じ) */
+    resourceUrl?: string;
     poster?: OembedSchema["thumbnail_url"];
     tracks?: VideoInstance["tracks"];
   }
@@ -15,6 +17,7 @@ function createVideoInstance(
   return {
     type,
     url,
+    resourceUrl: options?.resourceUrl ?? url,
     media: null,
     poster: options?.poster,
     tracks: options?.tracks,
@@ -47,6 +50,7 @@ function getVideoInstance(
     default: {
       const url = `${resource.url}?accessToken=${resource.accessToken}`;
       return createVideoInstance("wowza", url, {
+        resourceUrl: resource.url,
         poster: thumbnailUrl,
         tracks: buildTracks(resource.tracks),
       });

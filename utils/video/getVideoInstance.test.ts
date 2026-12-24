@@ -87,6 +87,8 @@ describe("getVideoInstance", () => {
       media: null,
     });
     expect(instance.tracks).toHaveLength(1);
+    expect(instance.url).toBe(`${resourceBase.url}?accessToken=token`);
+    expect(instance.resourceUrl).toBe(resourceBase.url);
   });
 });
 

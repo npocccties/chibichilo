@@ -206,7 +206,8 @@ export default function Video({
       {isLoadedVideoInstancePool ? (
         Array.from(video.entries()).map(([id, videoInstance]) => (
           <VideoPlayer
-            key={id}
+            // 動画が差し替えられたら、古いプレイヤーの状態を残さず作り直す
+            key={`${id}:${videoInstance.resourceUrl}`}
             sx={{
               ...videoStyle,
               ...sx,
