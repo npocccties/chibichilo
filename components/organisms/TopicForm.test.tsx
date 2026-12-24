@@ -249,6 +249,20 @@ describe.each([
   });
 });
 
+describe("同じ動画のまま、URL の書き方だけを変えたとき", () => {
+  it("学習時間と、再生開始位置の設定が、変える前と同じように使える", async () => {
+    await show(topicOf(youtube("long"), { timeRequired: 60 }));
+    const [player] = alive();
+    playTo(20);
+    await changeUrl("https://youtu.be/long");
+
+    expect(alive()).toEqual([player]);
+    expect(input("timeRequired").value).toBe("60");
+    await press("再生開始位置の設定");
+    expect(input("startTime").value).toBe("20");
+  });
+});
+
 describe("動画のURL を変えていないとき", () => {
   it("保存済みの学習時間、再生開始・終了位置が変わらない", async () => {
     await show(

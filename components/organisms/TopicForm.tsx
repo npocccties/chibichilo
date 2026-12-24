@@ -51,6 +51,7 @@ import type { TopicSubmitValues } from "$types/topicSubmitValues";
 import { getMediaFromVideoInstance } from "$types/videoInstance";
 import { useAuthorsAtom } from "store/authors";
 import { useVideoAtom } from "$store/video";
+import { getValidVideoResource } from "$utils/videoResource";
 import { useVideoTrackAtom } from "$store/videoTrack";
 import useKeywordsInput from "$utils/useKeywordsInput";
 import { getReleaseFromRelatedBooks } from "$utils/release";
@@ -150,6 +151,9 @@ export default function TopicForm(props: Props) {
   const { videoResource, setUrl } = useVideoResourceProps(topic?.resource);
   const handleResourceUrlChange = useDebouncedCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
+      // 短縮 URL など、書き方が違うだけで同じ動画なら、プレビューも設定もそのまま使う
+      const next = getValidVideoResource(event.target.value);
+      if (next && next.url === videoResource?.url) return;
       setValue("timeRequired", 0);
       setUrl(event.target.value);
     },
