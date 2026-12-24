@@ -17,7 +17,8 @@ Docker を使っているのは、開発用途である。
 フロントエンド周りの静的コンテンツは環境変数を与えた後 `pnpm build` コマンドを実行して生成する。
 API の接続先の情報を変更する場合 .env を適宜書き換える必要がある。
 
-`NEXT_PUBLIC_ENABLE_TOPIC_VIEW_RECORD` など、一部の項目はサーバーも使用する。サーバーは起動時に、server/.env にない `NEXT_PUBLIC_` の項目を .env から読み込む (両方にある場合は server/.env を優先)。
+`NEXT_PUBLIC_ENABLE_TOPIC_VIEW_RECORD` など、一部の項目はサーバーも使用する。サーバーは起動時に、server/.env にない `NEXT_PUBLIC_` の項目を .env から読み込む (両方にある場合は server/.env を優先し、空の値も「ある」とみなす)。サーバーは server ディレクトリで起動すること。
+値を変更したときは、`pnpm build` とサーバーの再起動の両方が必要になる。サーバーは .env.local など、.env 以外のファイルを読み込まない。
 サーバーだけを別の場所に配置して .env がない場合は、server/.env または環境変数で同じ値を与えること。
 
 .env:
