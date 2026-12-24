@@ -110,6 +110,7 @@ function topicOf(url: string, props: Partial<TopicSchema> = {}) {
 }
 
 let tracker: PlayerTracker | undefined;
+const onSubmit = vi.fn();
 function Tracker() {
   const playerTracker = usePlayerTrackerAtom();
   useEffect(() => {
@@ -137,6 +138,7 @@ async function show(topic: TopicSchema) {
           topic={topic}
           variant="update"
           submitResult=""
+          onSubmit={onSubmit}
           onSubtitleSubmit={vi.fn()}
           onSubtitleDelete={vi.fn()}
           onAuthorsUpdate={vi.fn()}
@@ -177,6 +179,15 @@ async function press(label: string) {
   });
 }
 
+/** 「更新」で送られる値 */
+async function submit() {
+  await act(async () => {
+    Simulate.submit(container.querySelector("form") as HTMLFormElement);
+  });
+  expect(onSubmit).toHaveBeenCalledTimes(1);
+  return onSubmit.mock.calls[0][0];
+}
+
 const alive = () => mounted.filter((record) => record.alive);
 /** プレビューを途中まで再生した状態にする */
 function playTo(currentTime: number) {
@@ -187,6 +198,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   mounted.length = 0;
+  onSubmit.mockClear();
   durations.clear();
   durations.set(youtube("long"), 115.5);
   durations.set(youtube("short"), 11.2);
@@ -233,6 +245,18 @@ describe.each([
     expect(input("timeRequired").value).toBe("5");
   });
 
+  it("「更新」で、新しい動画の URL・学習時間・再生開始位置が送られる", async () => {
+    await show(topicOf(before));
+    await changeUrl(after);
+    playTo(3.5);
+    await press("再生開始位置の設定");
+
+    const values = await submit();
+    expect(values.resource.url).toBe(after);
+    expect(values.timeRequired).toBe(7);
+    expect(values.startTime).toBe(3.5);
+  });
+
   it("古いプレイヤーを残さない", async () => {
     await show(topicOf(before));
     const old = alive()[0];
@@ -260,6 +284,23 @@ describe("同じ動画のまま、URL の書き方だけを変えたとき", () 
     expect(input("timeRequired").value).toBe("60");
     await press("再生開始位置の設定");
     expect(input("startTime").value).toBe("20");
+  });
+
+  it("「更新」で、保存済みの値がそのまま送られる", async () => {
+    await show(
+      topicOf(youtube("long"), {
+        timeRequired: 60,
+        startTime: 10,
+        stopTime: 70,
+      })
+    );
+    await changeUrl("https://youtu.be/long");
+
+    const values = await submit();
+    expect(values.resource.url).toBe(youtube("long"));
+    expect(values.timeRequired).toBe(60);
+    expect(values.startTime).toBe(10);
+    expect(values.stopTime).toBe(70);
   });
 });
 
