@@ -1,7 +1,7 @@
-import dotenv from "dotenv";
 import fileExists from "./fileExists";
+import loadEnv from "./loadEnv";
 
-dotenv.config();
+loadEnv();
 
 const PORT = Number(process.env.PORT ?? "8080");
 const API_BASE_PATH = process.env.API_BASE_PATH ?? "/api/v2";
