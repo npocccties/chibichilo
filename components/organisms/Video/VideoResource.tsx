@@ -43,6 +43,13 @@ export default function VideoResource({
   }, [registerVideo, identifier, videoInstance]);
 
   return (
-    <VideoPlayer videoInstance={videoInstance} autoplay={autoplay} {...other} />
+    <VideoPlayer
+      // 動画が差し替えられたら、古いプレイヤーの状態を残さず作り直す。
+      // NOTE: Wowza の accessToken は取得のたびに変わるため、key に含めない (#800)
+      key={url}
+      videoInstance={videoInstance}
+      autoplay={autoplay}
+      {...other}
+    />
   );
 }
