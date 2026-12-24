@@ -7,6 +7,9 @@ English | [日本語](INSTALL-ja.md)
 Static contents around the front end are created by executing the `pnpm build` command after giving environment variables.
 When changing the information of the connection destination of API, .env must be rewritten appropriately.
 
+Some variables, such as `NEXT_PUBLIC_ENABLE_TOPIC_VIEW_RECORD`, are also used by the server. At startup, the server reads `NEXT_PUBLIC_` variables that are not in server/.env from .env (server/.env takes precedence if both have the variable).
+If the server is deployed elsewhere without .env, provide the same values in server/.env or as environment variables.
+
 .env:
 
 | Environment variable                          | Explanation                                                                                                                           |
