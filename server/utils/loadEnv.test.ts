@@ -89,16 +89,19 @@ describe("loadEnv()", () => {
   it("サーバーの環境変数を読み込むと、画面と共用の設定に直下の .env の値が入ること", async () => {
     vi.resetModules();
     vi.stubEnv("NEXT_PUBLIC_ENABLE_TOPIC_VIEW_RECORD", undefined);
+    vi.stubEnv("FRONTEND_ORIGIN", undefined);
     vi.spyOn(process, "cwd").mockReturnValue(serverDir);
     try {
       fs.writeFileSync(
         path.join(rootDir, ".env"),
-        "NEXT_PUBLIC_ENABLE_TOPIC_VIEW_RECORD=false\n"
+        "NEXT_PUBLIC_ENABLE_TOPIC_VIEW_RECORD=false\nFRONTEND_ORIGIN=https://example.org\n"
       );
-      await import("$server/utils/env");
+      const { FRONTEND_ORIGIN } = await import("$server/utils/env");
       const { NEXT_PUBLIC_ENABLE_TOPIC_VIEW_RECORD } =
         await import("$utils/env");
       expect(NEXT_PUBLIC_ENABLE_TOPIC_VIEW_RECORD).toBe(false);
+      expect(FRONTEND_ORIGIN).toBe("");
+      expect(process.env.FRONTEND_ORIGIN).toBeUndefined();
     } finally {
       vi.restoreAllMocks();
       vi.unstubAllEnvs();
